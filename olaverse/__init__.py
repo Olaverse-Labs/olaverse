@@ -39,6 +39,7 @@ _EXPORTS = {
     "IGBO_STOPWORDS": ".nlp",
     "HAUSA_STOPWORDS": ".nlp",
     "PIDGIN_STOPWORDS": ".nlp",
+    "ENGLISH_STOPWORDS": ".nlp",
     "get_stopwords": ".nlp",
     "filter_stopwords": ".nlp",
     # LLMs
@@ -80,7 +81,7 @@ if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
         Tokenizer, diacritize_yoruba, diacritize_yoruba_dot_below, diacritize_igbo,
         detect_language, LIDLite5, LIDNeural5, LIDLite25, LIDNeural25, LIDLite608, LIDNeural608, LIDNeural5_1,
         mask_pii, clean_text, TTSNormalizer, NaijaNormalizer, Reranker, Embedder,
-        YORUBA_STOPWORDS, IGBO_STOPWORDS, HAUSA_STOPWORDS, PIDGIN_STOPWORDS,
+        YORUBA_STOPWORDS, IGBO_STOPWORDS, HAUSA_STOPWORDS, PIDGIN_STOPWORDS, ENGLISH_STOPWORDS,
         get_stopwords, filter_stopwords,
     )
     from olaverse.llm import (

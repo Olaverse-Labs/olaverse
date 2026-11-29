@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import warnings
+from typing import Any, Union
 
 _TITLE_REPOS = {
     "0.3b": "olaverse/mist-tg-0.3b",
@@ -20,6 +21,14 @@ _TITLE_REPOS = {
 _QUESTION_REPOS = {
     "1.5b": "olaverse/mist-qg-1.5b",
 }
+
+# MIST-QG 1.x (Qwen3.5, 324 languages) use a plain-text prompt instead of the
+# 1.5b chat/JSON format. Keyed by registry name.
+_QG_PLAIN_MODELS = {"mist-qg-1.0": "olaverse/MIST-QG-1.0", "mist-qg-1.1": "olaverse/MIST-QG-1.1"}
+# Per the model cards: ~2,000 characters per prompt, and at most 5 questions per
+# chunk when a count is asked for (the hosted API applies the same limits).
+_QG_PLAIN_CHUNK_CHARS = 2000
+_QG_PLAIN_MAX_PER_CHUNK = 5
 
 # The 25 languages mist-qg-1.5b was trained on, keyed by ISO 639-3 (the codes the
 # reference demo uses). Values are the English names the model saw at training time —
@@ -226,17 +235,24 @@ class MISTQuestionGenerator:
         jpn, kor, yor, ibo, hau, swh, amh, zul, xho, sna, som, afr
     """
 
-    def __init__(self, size: str = "1.5b", device: str = None):
+    def __init__(self, size: str = "1.5b", device: str = None, dtype: Any = None):
         """
         Args:
-            size: Model variant. Currently only "1.5b". Also accepts a full
-                  Hugging Face model ID.
+            size: Model: ``"1.5b"`` (mist-qg-1.5b, the default), ``"mist-qg-1.1"``
+                  or ``"mist-qg-1.0"`` (4B, 324 languages, cross-lingual), or a
+                  full Hugging Face model ID.
             device: Torch device string ("cuda", "mps", "cpu"). Auto-detected
                     when omitted.
+            dtype: MIST-QG 1.x only. Torch dtype; defaults to bfloat16 on CUDA
+                   and MPS, float32 on CPU.
         """
         size_lower = size.lower()
-        self.model_name = _QUESTION_REPOS.get(size_lower, size)
-        self.size = size_lower
+        key = size_lower[len("olaverse/"):] if size_lower.startswith("olaverse/") else size_lower
+        #: True for MIST-QG 1.x, which take the plain-text prompt.
+        self.plain = key in _QG_PLAIN_MODELS
+        self.model_name = _QG_PLAIN_MODELS[key] if self.plain else _QUESTION_REPOS.get(size_lower, size)
+        self.size = key if self.plain else size_lower
+        self._dtype = dtype
         self._device_arg = device
         self.device = None
         self._model = None
@@ -253,6 +269,17 @@ class MISTQuestionGenerator:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.device = _pick_device(self._device_arg)
+        if self.plain:
+            # Qwen3.5 is a vision-language architecture; MIST-QG uses its text side.
+            from transformers import AutoModelForImageTextToText
+            dtype = self._dtype or (torch.float32 if self.device.type == "cpu" else torch.bfloat16)
+            self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            self._tokenizer.padding_side = "left"
+            self._model = AutoModelForImageTextToText.from_pretrained(self.model_name, dtype=dtype)
+            self._model.to(self.device)
+            self._model.eval()
+            self._loaded = True
+            return
         # bfloat16 only on CUDA, matching the reference demo. Verified identical
         # greedy output to float32, so there is nothing to gain by forcing it
         # onto MPS/CPU where support is patchier.
@@ -331,7 +358,8 @@ class MISTQuestionGenerator:
         candidates = re.findall(r'"([^"\\]{4,})"', text)
         return [c.strip() for c in candidates if c.strip().lower() != "questions"][:n]
 
-    def generate(self, passage: str, n: int = 3, language: str = "English", max_new_tokens: int = 250) -> list:
+    def generate(self, passage: str, n: Union[int, str, None] = 3, language: str = "English", max_new_tokens: int = 250,
+                 question_language: str = None, temperature: float = 0.3) -> list:
         """
         Generate questions that the passage directly answers.
 
@@ -343,11 +371,26 @@ class MISTQuestionGenerator:
                       name ("Yoruba"). Questions come back in this language;
                       it does not translate across languages.
             max_new_tokens: Generation budget. Raise it for large ``n``.
+            question_language: MIST-QG 1.x only. Language to write the questions
+                      in (defaults to the passage's). Any passage can go to
+                      English or French; English or French passages to 30
+                      more languages (see the model card).
+            temperature: MIST-QG 1.x only. Sampling temperature (the model
+                      card's 0.3); 0 decodes greedily.
 
         Returns:
             list[str]: up to ``n`` questions. May be shorter if the model
             returned fewer, or if generation was cut off by max_new_tokens.
+            On MIST-QG 1.x, ``n=None`` lets the model decide how many.
         """
+        if self.plain:
+            return self.generate_batch([passage], n=n, language=language,
+                                       max_new_tokens=max_new_tokens,
+                                       question_language=question_language,
+                                       temperature=temperature)[0]
+        if n is None or question_language is not None:
+            raise ValueError("n=None and question_language need MIST-QG 1.x "
+                             "(MISTQuestionGenerator('mist-qg-1.1'))")
         if not self._loaded:
             self.load()
 
@@ -399,20 +442,146 @@ class MISTQuestionGenerator:
         )
         return self._parse_questions(text, n)
 
-    def generate_batch(self, passages: list, n: int = 3, language: str = "English", max_new_tokens: int = 250) -> list:
+    def generate_batch(self, passages: list, n: Union[int, str, None] = 3, language: str = "English", max_new_tokens: int = 250,
+                       question_language: str = None, temperature: float = 0.3,
+                       batch_size: int = 8) -> list:
         """
         Generate questions for several passages.
 
         Args:
             passages: List of source texts, all in the same language.
-            n: Questions per passage.
+            n: Questions per passage (MIST-QG 1.x: ``None`` lets the model decide).
             language: The language the passages are written in.
-            max_new_tokens: Generation budget per passage.
+            max_new_tokens: Generation budget per passage (per chunk on 1.x).
+            question_language: MIST-QG 1.x only; see :meth:`generate`.
+            temperature: MIST-QG 1.x only; see :meth:`generate`.
+            batch_size: MIST-QG 1.x only. Prompts per ``generate`` call.
 
         Returns:
             list[list[str]]: one question list per passage, in order.
         """
-        return [
-            self.generate(p, n=n, language=language, max_new_tokens=max_new_tokens)
-            for p in passages
-        ]
+        if not self.plain:
+            return [
+                self.generate(p, n=n, language=language, max_new_tokens=max_new_tokens,
+                              question_language=question_language)
+                for p in passages
+            ]
+        return self._generate_plain(list(passages), n, language, question_language,
+                                    max_new_tokens, temperature, batch_size)
+
+    # -- MIST-QG 1.x --------------------------------------------------------
+    @staticmethod
+    def _language_name(language: str) -> str:
+        """English name for a code or name; unknown values pass through (324 languages)."""
+        try:
+            return MISTQuestionGenerator._resolve_language(language)[1]
+        except ValueError:
+            return language.strip()
+
+    @staticmethod
+    def build_prompt(passage: str, language: str = "English", question_language: str = None,
+                     n: Union[int, str, None] = None) -> str:
+        """
+        The plain-text prompt MIST-QG 1.x expects, for one passage of up to
+        ~2,000 characters. Public so it can be reused with vLLM or llama.cpp.
+
+        Args:
+            passage: Source text.
+            language: The passage's language (code or English name).
+            question_language: The questions' language; defaults to ``language``.
+            n: Number of questions, or ``None``/``"auto"`` to let the model decide.
+        """
+        passage = (passage or "").strip()
+        if not passage:
+            raise ValueError("passage is empty — nothing to generate questions from.")
+        lang = MISTQuestionGenerator._language_name(language)
+        qlang = MISTQuestionGenerator._language_name(question_language or language)
+        if n in (None, "auto"):
+            ask = "Questions"
+        else:
+            n = int(n)
+            if n < 1:
+                raise ValueError("n must be at least 1")
+            ask = f"{n} {'question' if n == 1 else 'questions'}"
+        return (f"Passage ({lang}):\n{passage}\n\n"
+                f"{ask} in {qlang} that this passage answers, in your own words:\n")
+
+    @staticmethod
+    def _parse_plain(text: str) -> list:
+        """One question per ``- `` line, up to the first blank line."""
+        out = []
+        for line in text.split("\n\n", 1)[0].split("\n"):
+            line = line.strip()
+            if line.startswith("- ") and line[2:].strip():
+                out.append(line[2:].strip())
+        return out
+
+    @staticmethod
+    def _chunks(passage: str, size: int = _QG_PLAIN_CHUNK_CHARS) -> list:
+        """Split on paragraph, then word, boundaries into pieces of at most ~size characters."""
+        out, cur = [], ""
+        for word in passage.replace("\n\n", " \n\n ").split(" "):
+            if cur and len(cur) + 1 + len(word) > size:
+                out.append(cur.strip())
+                cur = word
+            else:
+                cur = f"{cur} {word}" if cur else word
+        if cur.strip():
+            out.append(cur.strip())
+        return [c.replace(" \n\n ", "\n\n") for c in out]
+
+    def _generate_plain(self, passages: list, n: Union[int, str, None], language: str, question_language, max_new_tokens,
+                        temperature, batch_size):
+        import torch
+
+        if n == "auto":
+            n = None
+        jobs = []                      # (passage index, prompt)
+        for i, p in enumerate(passages):
+            p = (p or "").strip()
+            if not p:
+                raise ValueError(f"passage {i} is empty — nothing to generate questions from.")
+            chunks = self._chunks(p)
+            if n is None:
+                per = [None] * len(chunks)
+            else:
+                # Spread n over the chunks in order, at most 5 per chunk.
+                left, per = int(n), []
+                for _ in chunks:
+                    k = min(left, _QG_PLAIN_MAX_PER_CHUNK)
+                    per.append(k)
+                    left -= k
+            for chunk, k in zip(chunks, per):
+                if k == 0:
+                    continue
+                jobs.append((i, self.build_prompt(chunk, language, question_language, k)))
+
+        if not self._loaded:
+            self.load()
+        texts = [None] * len(jobs)
+        order = sorted(range(len(jobs)), key=lambda j: len(jobs[j][1]))
+        pad_id = self._tokenizer.pad_token_id
+        if pad_id is None:
+            pad_id = self._tokenizer.eos_token_id
+        sample = temperature is not None and temperature > 0
+        gen_kw = dict(max_new_tokens=max_new_tokens, pad_token_id=pad_id, do_sample=sample)
+        if sample:
+            gen_kw.update(temperature=temperature, top_p=0.9)
+        with torch.no_grad():
+            for start in range(0, len(order), max(1, batch_size)):
+                idx = order[start:start + batch_size]
+                enc = self._tokenizer([jobs[j][1] for j in idx], return_tensors="pt",
+                                      padding=True).to(self.device)
+                out = self._model.generate(**enc, **gen_kw)
+                width = enc["input_ids"].shape[1]
+                for j, row in zip(idx, out):
+                    texts[j] = self._tokenizer.decode(row[width:], skip_special_tokens=True)
+
+        results = [[] for _ in passages]
+        for (i, _), text in zip(jobs, texts):
+            for q in self._parse_plain(text):
+                if q not in results[i]:          # drop exact repeats
+                    results[i].append(q)
+        if n is not None:
+            results = [r[:int(n)] for r in results]
+        return results

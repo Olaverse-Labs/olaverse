@@ -10738,6 +10738,11 @@ embedder.similarity(vecs[0], vecs[1])</p>
 
         <p>Normalizes text for TTS processing by expanding numbers, abbreviations, and
 symbols into their spoken equivalents.</p>
+<p>Numbers: thousands separators and decimals are read as one amount, and a
+currency symbol before an amount is spoken after it. Nigerian Pidgin reads
+whole numbers as English words (<code>"₦1,200"</code> → <code>"one thousand two hundred
+naira"</code>). Yoruba and Igbo read the digits one by one in that language,
+because their own number systems are not implemented yet.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -10761,11 +10766,35 @@ symbols into their spoken equivalents.</p>
             <td>
               <div class="doc-md-description">
                 <p>Target language. One of <code>'yo'</code> (Yoruba), <code>'ig'</code> (Igbo),
-  <code>'pcm'</code> (Nigerian Pidgin). Defaults to <code>'yo'</code>.</p>
+  <code>'pcm'</code> (Nigerian Pidgin); <code>'yor'</code> and <code>'ibo'</code> also work.
+  Defaults to <code>'yo'</code>.</p>
               </div>
             </td>
             <td>
                   <code>&#39;yo&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>lang</code> is not one of these.</p>
+              </div>
             </td>
           </tr>
       </tbody>
@@ -10825,7 +10854,9 @@ symbols into their spoken equivalents.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Expand digit characters to spoken words (digit-by-digit).</p>
+        <p>Expand amounts and numbers to spoken words.</p>
+<p><code>"1,200"</code> is one number, not <code>1</code>, <code>,</code> and <code>200</code>. A currency
+symbol before an amount is spoken after it, in this language.</p>
 
 
     </div>
@@ -11012,6 +11043,9 @@ norm.normalize("Oga, e don finish. Call am 2moro.")
     <div class="doc doc-contents ">
 
         <p>Collapse Pidgin informal spellings to canonical spoken forms.</p>
+<p>Pidgin words such as <code>dey</code> and <code>dem</code> are kept: they are not
+misspellings of "they" and "them". A lone <code>2</code> or <code>4</code> becomes "to" or
+"for" only when the next word makes that reading clear.</p>
 
 
     </div>
@@ -11181,7 +11215,7 @@ Strips extra whitespaces, and optionally removes URLs and HTML tags.</p>
               <div class="doc-md-description">
                 <p>ISO language code — <code>'yor'</code>, <code>'ibo'</code>, <code>'hau'</code>, <code>'pcm'</code>, or <code>'eng'</code>.
   Also accepts short codes <code>'yo'</code>, <code>'ig'</code>, <code>'ha'</code>.
-  English returns an empty set (use NLTK or spaCy for English stopwords).</p>
+  <code>'en'</code> also works for English.</p>
               </div>
             </td>
             <td>

@@ -1461,7 +1461,7 @@
 <p>Small helpers for preparing text: normalization for text-to-speech, stopword lists, PII masking and cleaning. All are in the base install and run on CPU.</p>
 <hr />
 <h2 id="text-to-speech-normalization">Text-to-speech normalization<a class="headerlink" href="#text-to-speech-normalization" title="Permanent link">&para;</a></h2>
-<p><code>TTSNormalizer</code> rewrites text the way it should be spoken, for example expanding abbreviations. It has rules for Yorùbá (<code>"yo"</code>), Igbo (<code>"ig"</code>) and Nigerian Pidgin (<code>"pcm"</code>). Any other code is accepted but changes nothing.</p>
+<p><code>TTSNormalizer</code> rewrites text the way it should be spoken: abbreviations, numbers and amounts of money. It supports Yorùbá (<code>"yo"</code>), Igbo (<code>"ig"</code>) and Nigerian Pidgin (<code>"pcm"</code>); <code>"yor"</code> and <code>"ibo"</code> also work. Any other code raises <code>ValueError</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTSNormalizer</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">TTSNormalizer</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">)</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"Dr. Ade lo si oja lana"</span><span class="p">)</span>
@@ -1470,64 +1470,72 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">TTSNormalizer</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"ig"</span><span class="p">)</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"Prof. Obi ra ulo"</span><span class="p">)</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># → 'Purofesọ Obi ra ulo'</span>
 </span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Numbers and currency aren't spoken correctly yet</p>
-<p>Amounts are read digit by digit and currency symbols are left in place: <code>"O san ₦1,200"</code> becomes <code>'O san ₦ ọ̀kan , éjì òdo òdo'</code>. Expand numbers yourself before normalizing if they matter.</p>
-</div>
+<p><strong>Numbers and money.</strong> A number with thousands separators or decimals is read as one amount, and a currency symbol before it is spoken after it.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">TTSNormalizer</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"pcm"</span><span class="p">)</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"I pay ₦1,200.50 for am"</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># → 'I pay one thousand two hundred naira fifty kobo for am'</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">TTSNormalizer</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">)</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"O san ₦1,200"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># → 'O san ọ̀kan éjì òdo òdo náírà'</span>
+</span></code></pre></div>
+<ul>
+<li>Nigerian Pidgin reads whole numbers as English words ("one hundred and five"), and knows naira and kobo, dollars, pounds and euros.</li>
+<li>Yorùbá and Igbo read the digits one by one: their own number systems aren't implemented yet. Expand numbers yourself first if you need them read as words.</li>
+<li>A number with a leading zero, like a phone number, is read digit by digit. A phone number written in spaced groups (<code>0803 123 4567</code>) only gets this for its first group.</li>
+</ul>
 <hr />
 <h2 id="nigerian-pidgin-normalization">Nigerian Pidgin normalization<a class="headerlink" href="#nigerian-pidgin-normalization" title="Permanent link">&para;</a></h2>
 <p><code>NaijaNormalizer</code> first expands informal spellings (SMS shorthand like <code>2moro</code>, <code>tnx</code>, <code>nd</code>), then normalizes as above.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">NaijaNormalizer</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">norm</span> <span class="o">=</span> <span class="n">NaijaNormalizer</span><span class="p">()</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">norm</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"abeg, 2moro na Sunday"</span><span class="p">)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># → 'abeg, tomorrow na Sunday'</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">norm</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"Oga, 2moro na Sunday. Call am nd tell am 2 come."</span><span class="p">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># → 'Oga, tomorrow na Sunday. Call am and tell am two come.'</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">NaijaNormalizer</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">norm</span> <span class="o">=</span> <span class="n">NaijaNormalizer</span><span class="p">()</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">norm</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"abeg, 2moro na Sunday"</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># → 'abeg, tomorrow na Sunday'</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">norm</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"Oga, 2moro na Sunday. Call am nd tell am 2 come."</span><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># → 'Oga, tomorrow na Sunday. Call am and tell am to come.'</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">norm</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"I get 2 pikin and 4 goats"</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># → 'I get two pikin and four goats'</span>
 </span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Known problems</p>
-<p>Standalone digits become number words, so <code>2</code> meaning <em>to</em> becomes <code>two</code> and <code>4</code> meaning <em>for</em> becomes <code>four</code>. <code>normalize_informal()</code>, which only expands spellings, also turns the Pidgin word <code>dey</code> into <code>they</code>. Check the output before using it for speech.</p>
-</div>
+<p>In SMS spelling, <code>2</code> often means <em>to</em> and <code>4</code> means <em>for</em>. They're read that way only when the next word makes it clear (<code>2 come</code>, <code>4 d help</code>); otherwise they stay numbers. Pidgin words such as <code>dey</code> and <code>dem</code> are left as they are. <code>normalize_informal()</code> does only the spelling step, without numbers or abbreviations.</p>
 <hr />
 <h2 id="stopwords">Stopwords<a class="headerlink" href="#stopwords" title="Permanent link">&para;</a></h2>
-<p>Stopword lists for Yorùbá, Igbo, Hausa and Nigerian Pidgin, as <code>frozenset</code>s.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">YORUBA_STOPWORDS</span><span class="p">,</span> <span class="n">get_stopwords</span><span class="p">,</span> <span class="n">filter_stopwords</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">"ni"</span> <span class="ow">in</span> <span class="n">YORUBA_STOPWORDS</span>                                        <span class="c1"># → True</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">get_stopwords</span><span class="p">(</span><span class="s2">"yor"</span><span class="p">)</span>                                             <span class="c1"># also "yo"; "ibo"/"ig", "hau"/"ha", "pcm"</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">filter_stopwords</span><span class="p">([</span><span class="s2">"Bawo"</span><span class="p">,</span> <span class="s2">"ni"</span><span class="p">,</span> <span class="s2">"Ade"</span><span class="p">,</span> <span class="s2">"ati"</span><span class="p">,</span> <span class="s2">"Sade"</span><span class="p">,</span> <span class="s2">"dara"</span><span class="p">],</span> <span class="s2">"yor"</span><span class="p">)</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># → ['Ade', 'Sade', 'dara']</span>
+<p>Stopword lists for Yorùbá, Igbo, Hausa, Nigerian Pidgin and English, as <code>frozenset</code>s.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">YORUBA_STOPWORDS</span><span class="p">,</span> <span class="n">get_stopwords</span><span class="p">,</span> <span class="n">filter_stopwords</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">"ni"</span> <span class="ow">in</span> <span class="n">YORUBA_STOPWORDS</span>                                        <span class="c1"># → True</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">get_stopwords</span><span class="p">(</span><span class="s2">"yor"</span><span class="p">)</span>                                             <span class="c1"># also "yo"; "ibo"/"ig", "hau"/"ha", "pcm", "eng"/"en"</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">filter_stopwords</span><span class="p">([</span><span class="s2">"Bawo"</span><span class="p">,</span> <span class="s2">"ni"</span><span class="p">,</span> <span class="s2">"Ade"</span><span class="p">,</span> <span class="s2">"ati"</span><span class="p">,</span> <span class="s2">"Sade"</span><span class="p">,</span> <span class="s2">"dara"</span><span class="p">],</span> <span class="s2">"yor"</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># → ['Ade', 'Sade', 'dara']</span>
 </span></code></pre></div>
 <p>The lists work with scikit-learn: <code>TfidfVectorizer(stop_words=list(get_stopwords("yor")))</code>.</p>
-<p>There's no English list yet: <code>get_stopwords("eng")</code> returns an empty set.</p>
+<p><code>ENGLISH_STOPWORDS</code> covers common English function words and contractions, for mixed Nigerian and English text.</p>
 <hr />
 <h2 id="pii-masking">PII masking<a class="headerlink" href="#pii-masking" title="Permanent link">&para;</a></h2>
 <p>Replaces email addresses, phone numbers, card numbers and US social security numbers with placeholders.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_pii</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">mask_pii</span><span class="p">(</span><span class="s2">"Contact me at support@example.com or call +1-800-555-0199"</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># → 'Contact me at [EMAIL] or call +[PHONE]'</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">mask_pii</span><span class="p">(</span><span class="s2">"My card is 4111-1111-1111-1111 and SSN 123-45-6789"</span><span class="p">)</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># → 'My card is [CREDIT_CARD] and SSN [SSN]'</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_pii</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">mask_pii</span><span class="p">(</span><span class="s2">"Contact me at support@example.com or call +1-800-555-0199"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># → 'Contact me at [EMAIL] or call +[PHONE]'</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">mask_pii</span><span class="p">(</span><span class="s2">"My card is 4111-1111-1111-1111 and SSN 123-45-6789"</span><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># → 'My card is [CREDIT_CARD] and SSN [SSN]'</span>
 </span></code></pre></div>
 <p>A leading <code>+</code> on a phone number is left outside the placeholder.</p>
 <hr />
 <h2 id="cleaning">Cleaning<a class="headerlink" href="#cleaning" title="Permanent link">&para;</a></h2>
 <p>Removes HTML tags and URLs and collapses repeated spaces.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_text</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Visit &lt;a href='https://example.com'&gt;our site&lt;/a&gt;  today!"</span><span class="p">)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># → 'Visit our site today!'</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Check https://example.com for details.  Multiple   spaces."</span><span class="p">)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># → 'Check for details. Multiple spaces.'</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Visit https://example.com"</span><span class="p">,</span> <span class="n">remove_urls</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># → 'Visit https://example.com'</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_text</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Visit &lt;a href='https://example.com'&gt;our site&lt;/a&gt;  today!"</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># → 'Visit our site today!'</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Check https://example.com for details.  Multiple   spaces."</span><span class="p">)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># → 'Check for details. Multiple spaces.'</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">clean_text</span><span class="p">(</span><span class="s2">"Visit https://example.com"</span><span class="p">,</span> <span class="n">remove_urls</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># → 'Visit https://example.com'</span>
 </span></code></pre></div>
 <hr />
 <p>Full parameter lists: <a href="../reference/#text-tools">API reference → Text tools</a>.</p>

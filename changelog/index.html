@@ -2855,6 +2855,10 @@
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The hosted-client docs showed decision questions with an <code>options</code> key. The API, like the models, takes <code>instructions</code> and <code>criteria</code>.</li>
+<li><strong><code>TTSNormalizer</code> reads numbers and money properly.</strong> <code>"₦1,200"</code> used to come out as <code>'₦ ọ̀kan , éjì òdo òdo'</code>: digit by digit, with the comma and the currency symbol left in. Thousands separators and decimals are now part of one number, and the currency is spoken after the amount. Nigerian Pidgin reads whole numbers as English words (<code>"₦1,200.50"</code> → <code>'one thousand two hundred naira fifty kobo'</code>). Yorùbá and Igbo still read digits one by one, because their number systems aren't implemented yet.</li>
+<li><strong><code>NaijaNormalizer</code> no longer changes Pidgin words.</strong> <code>dey</code> was rewritten to <code>they</code> and <code>dem</code> to <code>them</code>; both are now kept. A lone <code>2</code> or <code>4</code> becomes "to" or "for" only when the next word makes that clear (<code>tell am 2 come</code>, <code>tnx 4 d help</code>), so <code>2 pikin</code> stays a number.</li>
+<li><strong><code>TTSNormalizer</code> rejects languages it has no rules for.</strong> It used to accept any code and silently change nothing. It now raises <code>ValueError</code> for anything but <code>yo</code>, <code>ig</code> and <code>pcm</code> (<code>yor</code> and <code>ibo</code> also work).</li>
+<li><strong>English stopwords.</strong> <code>get_stopwords("eng")</code> returned an empty set. It now returns <code>ENGLISH_STOPWORDS</code>, which is also exported, and <code>"en"</code> works too.</li>
 </ul>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <ul>

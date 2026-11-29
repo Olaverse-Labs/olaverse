@@ -51,7 +51,7 @@ MISTQuestionGenerator("mist-qg-1.1").generate(passage, n=2, language="hau", ques
 - **`PurpleMIST`** runs PurpleMIST-Mini-2.0 (images, long context), Flash-1.0 and Mini-1.0. Questions use the hosted `/v1/decide` format and results come back as the same `Decision`.
 - **`MISTExtract`** runs MIST-Extract-1.0 and Flash-1.0 on text, images or both, with a calibrated confidence per field. Results come back as the hosted `Extraction`.
 - **`MISTQuestionGenerator("mist-qg-1.1")`** (or `"mist-qg-1.0"`) uses the 4B models' plain prompt: 324 passage languages, `question_language=` for cross-lingual questions, `n=None` to let the model decide, long passages chunked, and batched generation. The default is still `mist-qg-1.5b`.
-- The inference code for PurpleMIST and MIST-Extract is the reference implementation from each model repo, vendored under `olaverse/llm/_purplemist` and `_mist_extract`, so nothing is downloaded and executed. `olaverse[deeplearning]` now includes Pillow for image input.
+- The inference code for PurpleMIST and MIST-Extract is the reference implementation from each model repo, vendored under `olaverse/llm/_purplemist` and `_mist_extract`, so nothing is downloaded and executed. `olaverse[deeplearning]` now includes Pillow for image input, and torchvision, without which Qwen3.5's processor (used by MIST-Extract and PurpleMIST-Mini-2.0) fails to load.
 
 ### Fixed
 

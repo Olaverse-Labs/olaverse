@@ -210,7 +210,7 @@ The SDK reads that capability off the graph rather than assuming it, so a pinned
 
 Documents are handled natively with overlapping sliding windows — no sentence splitting needed. URLs, emails, `@handles` and `CONSTANT_NAMES` pass through untouched, and marks already present in the input are never silently deleted.
 
-Full guide: **[DiacTag →](models/diactag.md)**
+Full guide: **[DiacTag →](diacritics.md)**
 
 #### `diacnet-1.1`
 

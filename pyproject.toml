@@ -24,7 +24,7 @@ dependencies = [
 requires-python = ">=3.8"
 
 [project.urls]
-Homepage = "https://www.olaverse.co.uk/"
+Homepage = "https://www.olaverselab.com/"
 Repository = "https://github.com/Olaverse-Labs/olaverse"
 Documentation = "https://Olaverse-Labs.github.io/olaverse/"
 Changelog = "https://Olaverse-Labs.github.io/olaverse/changelog/"
@@ -40,6 +40,7 @@ dev = [
 docs = [
     "mkdocs-material",
     "mkdocstrings[python]",
+    "mkdocs-redirects",
 ]
 legal = [
     "unsloth",

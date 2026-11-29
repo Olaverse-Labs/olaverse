@@ -1,10 +1,10 @@
 # Benchmarks
 
-All published Olaverse model numbers in one place. Where a figure isn't listed here, it hasn't been formally measured — we don't publish estimates.
+All published numbers for Olaverse models in one place. If a figure isn't here, it hasn't been measured; we don't publish estimates. Model cards have the full tables.
 
 ---
 
-## Language Detection
+## Language identification
 
 ### 5-language models (Yoruba, Igbo, Hausa, Pidgin, English)
 
@@ -13,7 +13,7 @@ All published Olaverse model numbers in one place. Where a figure isn't listed h
 | `LIDLite5` | 1.1 MB | **0.014 ms** | 98.12% |
 | `LIDNeural5` | 484 MB | 13.3 ms | **98.96%** |
 
-### LIDNeural5 — per-language breakdown
+### LIDNeural5 by language
 
 | Language | Precision | Recall | F1-Score |
 |---|---|---|---|
@@ -41,13 +41,47 @@ Held-out test of 240,000 samples across 608 languages (accuracy), from the model
 | `LIDNeural608` | mmBERT, 140M | **0.867** | 0.666 | Apache-2.0; best in traffic mode on short and everyday text (0.906 on 1–5 words, web-weighted) |
 | GlotLID v3 | fastText, 1.7 GB | 0.783 | 0.486 | for reference |
 
-Known weak spot: Zulu/Xhosa confusion on short text (F1 ~0.77-0.79 for that pair vs ≥0.98 everywhere else) — the languages share substantial vocabulary. Full per-language tables are on the model cards: [lid-lite-25](https://huggingface.co/olaverse/lid-lite-25) · [lid-neural-25.1](https://huggingface.co/olaverse/lid-neural-25.1) · [lid-neural-25.2](https://huggingface.co/olaverse/lid-neural-25.2).
+Known weak spot of the 25-language models: Zulu and Xhosa on short text (F1 about 0.78 for that pair, against 0.98 or more for every other language), because the two share much of their vocabulary. Full per-language tables are on the model cards: [lid-lite-25](https://huggingface.co/olaverse/lid-lite-25) · [lid-neural-25.1](https://huggingface.co/olaverse/lid-neural-25.1) · [lid-neural-25.2](https://huggingface.co/olaverse/lid-neural-25.2).
 
 ---
 
-## Diacritization
+## Diacritics
 
-### Dedicated Yoruba/Igbo models
+DER is the diacritic error rate over letters that can carry a mark (lower is better), on [diacbench](datasets.md). **Compliance** is the share of outputs that still match the input once marks are removed; below 1.0 means the model changed the text, not just its marks.
+
+### Current models
+
+1,000 sentences per language, all scored with the same code, from the [diacnet-2.0 model card](https://huggingface.co/olaverse/diacnet-2.0). diacnet outputs are aligned.
+
+| Language | diacnet-2.0 | diacnet-mini-2.0 | diactag-2.0 | diacnet-1.1 |
+|---|---|---|---|---|
+| Yorùbá | **0.0698** | 0.0815 | 0.0787 | 0.1743 |
+| Igbo | 0.0185 | 0.0202 | **0.0162** | 0.0219 |
+| Hausa | **0.0041** | 0.0044 | 0.0044 | 0.0063 |
+| Vietnamese | 0.0143 | 0.0207 | **0.0141** | 0.0316 |
+| Polish | **0.0014** | 0.0024 | 0.0035 | 0.0055 |
+| Turkish | **0.0030** | 0.0042 | 0.0035 | 0.0076 |
+| Portuguese | **0.0021** | 0.0027 | 0.0032 | 0.0042 |
+| Spanish | **0.0027** | 0.0031 | 0.0038 | 0.0064 |
+| French | **0.0012** | 0.0013 | 0.0017 | 0.0028 |
+| Italian | **0.0002** | 0.0003 | 0.0005 | 0.0006 |
+| **Mean** | **0.0117** | 0.0141 | 0.0130 | 0.0261 |
+
+diactag-2.0 has a compliance of 1.0000 by design. diacnet-2.0's raw (unaligned) output has a compliance of 0.93 to 1.00 on these ten languages, and as low as 0.73 on Arabic news text; alignment, which the library turns on by default, makes it 1.0.
+
+**Arabic** (from the model cards):
+
+| Test set | diactag-2.0 | diacnet-2.0 |
+|---|---|---|
+| Classical Arabic, full diacritics | 0.0587 (Fadel test split) | 0.0955 (diacbench) |
+| Classical Arabic, no case endings | 0.0382 (Fadel) | 0.0715 (diacbench) |
+| Modern Standard Arabic news (CATT benchmark, CATT's own scoring) | 13.27 | **8.46** (best of the systems the card compares) |
+
+### Earlier models
+
+As published with diactag-1.0. These were scored with an earlier version of the benchmark and scoring script, so they **can't be compared** with the table above (for example, diacnet-1.1's Yorùbá DER is 0.2006 here and 0.1743 above).
+
+#### Yorùbá and Igbo models
 
 | Model | Method | Reported accuracy | Size |
 |---|---|---|---|
@@ -56,12 +90,7 @@ Known weak spot: Zulu/Xhosa confusion on short text (F1 ~0.77-0.79 for that pair
 | `diacnet-yor-x` | XLM-RoBERTa | **82.46% word accuracy** | 503 MB |
 | `diacnet-ig` | KNN backoff | Good (fast baseline) | ~3 MB |
 
-### Multilingual models (10 languages)
-
-DER = diacritic error rate over diacritic-eligible characters, on
-[DiacBench](datasets.md). **Compliance** is the fraction of outputs that still
-strip back to the input — anything below 1.0 means the model edited text it was
-only asked to accent.
+#### Multilingual models
 
 | lang | `diactag-1.0` | `diacnet-1.1` | `diacnet-1.0` |
 |---|---|---|---|
@@ -78,19 +107,11 @@ only asked to accent.
 | **all** | **0.0132** | — | — |
 | **compliance** | **1.0000** | ~0.947 on hau | — |
 
-`diactag-1.0` wins on 9 of 10 and ties on Italian. It also splits its error into
-`shape_DER` (letter identity, 0.0055 overall) and `tone_DER` (pitch/stress,
-0.0086) — separate heads, separate metrics, so a flattering aggregate cannot
-hide a single dominant failure mode.
+diactag-1.0 was best on 9 of 10 languages and tied on Italian. Its error splits into letter identity (shape DER, 0.0055 overall) and pitch or stress (tone DER, 0.0086).
 
-**Versus frontier LLMs**, 300 sentences per language: `diactag-1.0` is best on 7
-of 10, losing Vietnamese and Portuguese to Claude Sonnet 4.5. Those LLM numbers
-come from a harness that discards any output that no longer strips to the input;
-scored raw, Claude reaches 0.3509 DER on Hausa against a copy-the-input floor of
-0.0236 — on three languages a frontier model makes the text worse than doing
-nothing.
+**Against large general LLMs** (300 sentences per language): diactag-1.0 was best on 7 of 10, losing Vietnamese and Portuguese to Claude Sonnet 4.5. The LLM scores already discard any output that changed the text. Scored without that help, Claude's Hausa DER was 0.3509, worse than the 0.0236 you'd get by returning the input unchanged.
 
-**Abstention curve** (`diactag-1.0`, `min_confidence=`):
+**Leaving uncertain characters alone** (diactag-1.0, `min_confidence=`):
 
 | threshold | coverage | DER on committed characters |
 |---|---|---|
@@ -98,16 +119,15 @@ nothing.
 | 0.90 | 97.1% | 0.0039 |
 | 0.99 | 91.9% | 0.0008 |
 
-**Throughput** on one CPU core: 105 chars/s PyTorch (150 MB), 244 chars/s int8
-ONNX (38.3 MB) for +0.03pp DER. Compliance stays 1.0000 under quantisation.
+**Speed** on one CPU core: 105 characters/s with PyTorch (150 MB), 244 characters/s with int8 ONNX (38.3 MB), for about 0.03 points more DER. Compliance stays 1.0000.
 
 Full per-language tables: [olaverse/diactag-1.0](https://huggingface.co/olaverse/diactag-1.0) ·
 [olaverse/diacnet-1.1](https://huggingface.co/olaverse/diacnet-1.1) ·
 [olaverse/diacnet-1.0](https://huggingface.co/olaverse/diacnet-1.0)
 
-### Reproduce it yourself
+### Run the benchmark yourself
 
-DiacBench ships ~1,000 test pairs per language, one config per language (`es fr ha ig it pl pt tr vi yo`):
+diacbench has about 1,000 test pairs per language, one config per language (`es fr ha ig it pl pt tr vi yo`):
 
 ```python
 from olaverse import load_dataset
@@ -122,9 +142,9 @@ reference = bench[0]["reference"]
 
 ---
 
-## Tokenization Efficiency
+## Tokenizers
 
-Token count reduction vs GPT-4's cl100k tokenizer on native text:
+Fewer tokens than GPT-4's tokenizer (cl100k) on text in each language:
 
 | Tokenizer | Language | Efficiency |
 |---|---|---|
@@ -133,11 +153,11 @@ Token count reduction vs GPT-4's cl100k tokenizer on native text:
 | `otk-bpe-50k-ha` | Hausa | ~58% fewer tokens |
 | `otk-bpe-50k-pcm` | Nigerian Pidgin | ~55% fewer tokens |
 
-All OTK-BPE tokenizers guarantee **0% out-of-vocabulary** via raw UTF-8 byte fallback. For the multilingual family (Swahili/Kinyarwanda/merged), fertility and entity-handling benchmarks are on the [otk-bpe model card](https://huggingface.co/olaverse/otk-bpe) — both improve monotonically with vocab size, making 150k the recommended default.
+Every tokenizer can encode any input, because it falls back to raw bytes. Benchmarks for the Swahili and Kinyarwanda tokenizers are on the [otk-bpe model card](https://huggingface.co/olaverse/otk-bpe); they improve with vocabulary size, so 150k is the recommended size.
 
 ---
 
-## MIST Inference Speed
+## MIST speed
 
 | Variant | Params | Throughput |
 |---|---|---|
@@ -148,7 +168,9 @@ All OTK-BPE tokenizers guarantee **0% out-of-vocabulary** via raw UTF-8 byte fal
 
 ---
 
-## LegalPeace vs Base Mistral-7B
+## LegalPeace against base Mistral-7B
+
+From the [model card](https://huggingface.co/olaverse/legal-peace-v1.0):
 
 | Benchmark | Improvement |
 |---|---|
@@ -160,6 +182,6 @@ All OTK-BPE tokenizers guarantee **0% out-of-vocabulary** via raw UTF-8 byte fal
 
 ## Vision (Prism)
 
-- `PrismDenoiser`: **+3-4 dB PSNR** on complex scenes (model-card benchmarks)
-- `PrismSteganography`: **99.9%** clean bit-accuracy; **93.7%** average under distortion (worst case 62.5%)
-- `PrismUpscaler`: not yet evaluated against standard academic benchmarks (Set5/Set14/BSD100/Urban100) — model-card comparisons are informal checks against a bicubic baseline
+- `PrismDenoiser`: +3 to 4 dB PSNR on complex scenes (model card)
+- `PrismSteganography`: 99.9% bit accuracy on clean images, and 93.7% averaged over the model card's distortion set (worst case 62.5%). In our own tests, saving as JPEG at any quality, or resizing, dropped recovery to chance (0.42 to 0.50), so treat it as needing a lossless channel such as PNG.
+- `PrismUpscaler`: not tested on standard academic benchmarks (Set5, Set14, BSD100, Urban100); the model cards compare it informally with bicubic upscaling.

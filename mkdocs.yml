@@ -1,5 +1,5 @@
 site_name: Olaverse
-site_description: Open-source NLP infrastructure for underrepresented languages — language detection, diacritization, tokenization, retrieval, and LLMs in one Python SDK
+site_description: Small, task-specific open models for African and other underrepresented languages — diacritics, language identification, decisions, extraction, retrieval and more, in one Python package
 site_url: https://olaverse-labs.github.io/olaverse/
 repo_url: https://github.com/Olaverse-Labs/olaverse
 repo_name: Olaverse-Labs/olaverse
@@ -94,6 +94,9 @@ markdown_extensions:
 # so the version badge can't drift behind a release.
 hooks:
   - hooks/version.py
+  # Renders {{ model_catalog }} from olaverse/registry.py, so the model list
+  # on models.md always matches the code.
+  - hooks/model_catalog.py
 
 plugins:
   - search:
@@ -111,31 +114,46 @@ plugins:
             docstring_style: google
             merge_init_into_class: true
             separate_signature: true
+            heading_level: 3
+  # Old URLs from before the docs were reorganised by task.
+  - redirects:
+      redirect_maps:
+        nlp.md: reference.md
+        llm.md: reference.md
+        utils.md: reference.md
+        solutions.md: use-cases.md
+        models/diactag.md: diacritics.md
+        models/diacnet.md: diacritics.md
+        models/language-detection.md: language-id.md
+        models/tokenizers.md: tokenizers.md
+        models/retrieval.md: retrieval.md
+        models/mist.md: chat-models.md
+        models/legalpeace.md: chat-models.md
+        models/prism.md: vision.md
 
 nav:
-  - 🏠 Main Site: https://www.olaverse.co.uk/
+  - Main site: https://www.olaverselab.com/
   - Home: index.md
-  - Models:
-      - Overview: models/index.md
-      - DiacTag — Diacritization: models/diactag.md
-      - DiacNet — Diacritization: models/diacnet.md
-      - Language Detection: models/language-detection.md
-      - Tokenizers — OTK-BPE: models/tokenizers.md
-      - Retrieval: models/retrieval.md
-      - MIST — LLM Family: models/mist.md
-      - LegalPeace: models/legalpeace.md
-      - Prism — Vision: models/prism.md
-  - Benchmarks: benchmarks.md
-  - Solutions: solutions.md
-  - API Reference:
-      - Hosted API Client: hosted-api.md
-      - NLP & Tokenization: nlp.md
-      - Language Models: llm.md
+  - Getting started: getting-started.md
+  - Guides:
+      - Diacritics: diacritics.md
+      - Language identification: language-id.md
+      - Decisions: decisions.md
+      - Document extraction: extraction.md
+      - Questions and titles: generation.md
+      - Retrieval: retrieval.md
+      - Tokenizers: tokenizers.md
+      - Text tools: text-tools.md
+      - Chat models: chat-models.md
       - Vision: vision.md
+      - Speech (experimental): speech.md
       - Datasets: datasets.md
-      - Speech (Roadmap): speech.md
-      - Utilities: utils.md
-  - Enterprise: enterprise.md
-  - Project:
+  - Hosted API: hosted-api.md
+  - All models: models.md
+  - API reference: reference.md
+  - More:
+      - Benchmarks: benchmarks.md
+      - Use cases: use-cases.md
       - Roadmap: roadmap.md
       - Changelog: changelog.md
+      - Commercial support: enterprise.md

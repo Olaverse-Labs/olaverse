@@ -1,71 +1,59 @@
 # Roadmap
 
-Where Olaverse is heading. Shipped items are marked ✓; everything else is planned and subject to change. Follow progress on [GitHub](https://github.com/Olaverse-Labs/olaverse).
+What has shipped, and what is planned. Planned items may change. Follow progress on [GitHub](https://github.com/Olaverse-Labs/olaverse); the [changelog](changelog.md) has full details of each release.
 
 ---
 
-## v0.2 — shipped ✓
+## Shipped
 
-- ✓ `MISTTitleGenerator` — chat titles from a user's first message (`mist-tg-0.3b`)
-- ✓ `MISTQuestionGenerator` — question generation across 25 languages (`mist-qg-1.5b`)
-- ✓ `diacnet-1.0` sentence segmentation — long text no longer truncated
-- ✓ Documented model claims re-verified against the real checkpoints
+**0.4**
 
----
+- `diactag-2.0`, `diacnet-2.0` and `diacnet-mini-2.0`: 11 languages, adding Arabic
+- `LIDLite608` and `LIDNeural608`: 608-language identification
+- More reliable model downloads
 
-## v0.1.5 — shipped ✓
+**0.3**
 
-- ✓ 25-language identification (`LIDLite25`, `LIDNeural25`, `LIDNeural5_1`)
-- ✓ `diacnet-1.0` — multilingual diacritization across 10 languages
-- ✓ OTK-BPE multilingual tokenizers (Swahili, Kinyarwanda, merged)
-- ✓ Retrieval toolkit (`Reranker`, `Embedder`)
-- ✓ Vision module (`PrismUpscaler`, `PrismDenoiser`, `PrismSteganography`)
-- ✓ Datasets API (`load_dataset`, DiacBench)
+- `diactag-1.0`: diacritics that never change your text, with per-character confidence and a 38 MB CPU backend
+- `diacnet-1.1`
+- Login for private Hugging Face repos through `huggingface-cli login`
 
----
+**0.2**
 
-## v0.3 — shipped ✓
+- `MISTTitleGenerator` and `MISTQuestionGenerator` (`mist-qg-1.5b`)
+- Long text no longer cut off by `diacnet-1.0`
 
-- ✓ `diactag-1.0` — diacritization as per-character tagging: the output is guaranteed to be the input with marks added, per-character calibrated confidence, built-in language detection, and a 38 MB int8 CPU backend. Yoruba 0.2006 → 0.0836 DER, Hausa 0.0593 → 0.0041
-- ✓ `diacnet-1.1` — the ByT5 line retrained on a larger corpus; large gains on Vietnamese, Turkish, Polish and Italian, a regression on Yoruba
-- ✓ Private/gated Hugging Face repos authenticate via the `huggingface-cli login` token store, not just `HF_TOKEN`
+**0.1.5**
 
----
-
-## v0.4 — planned
-
-- **CLI** — command-line access to the core models:
-  ```bash
-  olaverse diacritize "se eranko naa"
-  olaverse detect text.txt
-  olaverse tokenize yo text.txt
-  ```
-- **Pipeline API** — chain detection → normalization → diacritization in one call:
-  ```python
-  from olaverse import Pipeline
-
-  pipeline = Pipeline(language_detection=True, normalization=True, diacritization=True)
-  pipeline.process(text)
-  ```
-- **REST inference API** — `olaverse serve diacnet` → `POST /diacritize`
-- More African languages across LID, DiacNet and DiacTag
+- 25-language identification (`LIDLite25`, `LIDNeural25`, `LIDNeural5_1`)
+- `diacnet-1.0` for 10 languages
+- Swahili and Kinyarwanda tokenizers
+- `Reranker` and `Embedder`
+- The Prism vision models
+- `load_dataset`
 
 ---
 
-## v0.4 — planned
+## In progress
 
-- Custom fine-tuning API
-- Streaming inference
-- More speech tools — progress toward trained acoustic models for the [TTS pipeline](speech.md)
+Not yet released (see "Unreleased" in the [changelog](changelog.md)):
 
----
-
-## v1.0 — planned
-
-- Production deployment toolkit — Docker images, cloud inference recipes, edge deployment guides
+- The hosted API client, `olaverse.Client`
+- PurpleMIST, MIST-Extract and MIST-QG 1.x run locally
+- A model registry: `list_models()` and `model_info()`
+- Faster `import olaverse`
 
 ---
 
-## Not on the roadmap (deliberately)
+## Planned
 
-More model families. The current focus is depth over breadth: making the existing models — DiacTag, DiacNet, LID, OTK-BPE, retrieval, MIST, Prism — easier to adopt, deploy, and trust in production.
+- A command-line tool, for example `olaverse diacritize "se eranko naa"`
+- More African languages for language identification and diacritics
+- Progress towards trained voices for the [speech pipeline](speech.md)
+- Deployment guides: Docker images and cloud and edge recipes
+
+---
+
+## Not planned
+
+New model families for their own sake. The focus is on making the existing models easier to adopt, deploy and trust.

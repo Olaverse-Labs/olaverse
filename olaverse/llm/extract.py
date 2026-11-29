@@ -49,7 +49,7 @@ class MISTExtract:
     """
 
     def __init__(self, model: str = "mist-extract-1.0", device: Optional[str] = None,
-                 dtype=None, max_new_tokens: int = 4096):
+                 dtype: Any = None, max_new_tokens: int = 4096):
         spec = _local_spec(model, "extraction")
         self.model = spec.name
         self.repo = spec.repo

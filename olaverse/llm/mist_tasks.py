@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import warnings
+from typing import Any, Union
 
 _TITLE_REPOS = {
     "0.3b": "olaverse/mist-tg-0.3b",
@@ -234,7 +235,7 @@ class MISTQuestionGenerator:
         jpn, kor, yor, ibo, hau, swh, amh, zul, xho, sna, som, afr
     """
 
-    def __init__(self, size: str = "1.5b", device: str = None, dtype=None):
+    def __init__(self, size: str = "1.5b", device: str = None, dtype: Any = None):
         """
         Args:
             size: Model: ``"1.5b"`` (mist-qg-1.5b, the default), ``"mist-qg-1.1"``
@@ -357,7 +358,7 @@ class MISTQuestionGenerator:
         candidates = re.findall(r'"([^"\\]{4,})"', text)
         return [c.strip() for c in candidates if c.strip().lower() != "questions"][:n]
 
-    def generate(self, passage: str, n=3, language: str = "English", max_new_tokens: int = 250,
+    def generate(self, passage: str, n: Union[int, str, None] = 3, language: str = "English", max_new_tokens: int = 250,
                  question_language: str = None, temperature: float = 0.3) -> list:
         """
         Generate questions that the passage directly answers.
@@ -441,7 +442,7 @@ class MISTQuestionGenerator:
         )
         return self._parse_questions(text, n)
 
-    def generate_batch(self, passages: list, n=3, language: str = "English", max_new_tokens: int = 250,
+    def generate_batch(self, passages: list, n: Union[int, str, None] = 3, language: str = "English", max_new_tokens: int = 250,
                        question_language: str = None, temperature: float = 0.3,
                        batch_size: int = 8) -> list:
         """
@@ -479,7 +480,7 @@ class MISTQuestionGenerator:
 
     @staticmethod
     def build_prompt(passage: str, language: str = "English", question_language: str = None,
-                     n=None) -> str:
+                     n: Union[int, str, None] = None) -> str:
         """
         The plain-text prompt MIST-QG 1.x expects, for one passage of up to
         ~2,000 characters. Public so it can be reused with vLLM or llama.cpp.
@@ -529,7 +530,7 @@ class MISTQuestionGenerator:
             out.append(cur.strip())
         return [c.replace(" \n\n ", "\n\n") for c in out]
 
-    def _generate_plain(self, passages, n, language, question_language, max_new_tokens,
+    def _generate_plain(self, passages: list, n: Union[int, str, None], language: str, question_language, max_new_tokens,
                         temperature, batch_size):
         import torch
 

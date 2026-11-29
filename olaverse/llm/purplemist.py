@@ -42,18 +42,20 @@ class PurpleMIST:
     """
     A PurpleMIST decision model.
 
-    >>> pm = PurpleMIST("purplemist-mini-2.0")
-    >>> d = pm.decide(
-    ...     {"channel": "email", "message": "I was charged twice, refund me"},
-    ...     questions={
-    ...         "team": {"type": "choice", "instructions": "Which team handles this?",
-    ...                  "criteria": {"billing": "payments and refunds", "tech": "bugs"}},
-    ...         "refund": {"type": "noul", "instructions": "The customer asks for money back."},
-    ...         "urgency": {"type": "score", "instructions": "How urgent is it?",
-    ...                     "criteria": ["can wait", "this week", "today", "now"]},
-    ...     })
-    >>> d["team"]["choice"], d["refund"]["noul"], d["urgency"]["score"]
-    ('billing', 0.97, 1.9)
+    ```python
+    pm = PurpleMIST("purplemist-mini-2.0")
+    d = pm.decide(
+        {"channel": "email", "message": "I was charged twice, refund me"},
+        questions={
+            "team": {"type": "choice", "instructions": "Which team handles this?",
+                     "criteria": {"billing": "payments and refunds", "tech": "bugs"}},
+            "refund": {"type": "noul", "instructions": "The customer asks for money back."},
+            "urgency": {"type": "score", "instructions": "How urgent is it?",
+                        "criteria": ["can wait", "this week", "today", "now"]},
+        })
+    d["team"]["choice"], d["refund"]["noul"], d["urgency"]["score"]
+    # e.g. ('billing', 0.97, 1.9)
+    ```
 
     Question types, keyed by your own IDs:
 
@@ -85,7 +87,7 @@ class PurpleMIST:
     """
 
     def __init__(self, model: str = "purplemist-mini-2.0", device: Optional[str] = None,
-                 dtype=None, max_len: Optional[int] = None, truncate: Optional[bool] = None,
+                 dtype: Any = None, max_len: Optional[int] = None, truncate: Optional[bool] = None,
                  image_max_tokens: Optional[int] = None):
         spec = _local_spec(model, "decisions")
         self.model = spec.name

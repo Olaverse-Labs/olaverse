@@ -68,7 +68,7 @@ class Client:
 
     def __init__(self, api_key: Optional[str] = None, *, base_url: Optional[str] = None,
                  timeout: float = 120.0, max_retries: int = 3, max_retry_delay: float = 60.0,
-                 max_concurrency: int = 4, session=None):
+                 max_concurrency: int = 4, session: Any = None):
         self.api_key = api_key or os.environ.get("OLAVERSE_API_KEY") or os.environ.get("OLAVERSE_KEY")
         base = (base_url or os.environ.get("OLAVERSE_URL") or DEFAULT_BASE_URL).rstrip("/")
         if base.endswith("/v1"):

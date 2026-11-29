@@ -168,18 +168,6 @@ Every tokenizer can encode any input, because it falls back to raw bytes. Benchm
 
 ---
 
-## LegalPeace against base Mistral-7B
-
-From the [model card](https://huggingface.co/olaverse/legal-peace-v1.0):
-
-| Benchmark | Improvement |
-|---|---|
-| Inference Speed | 10.3% faster |
-| Contract Analysis | 32.6% faster |
-| Case Predictions | 14.0% faster |
-
----
-
 ## Vision (Prism)
 
 - `PrismDenoiser`: +3 to 4 dB PSNR on complex scenes (model card)

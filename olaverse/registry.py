@@ -38,7 +38,6 @@ TASKS = (
     "encoder",
     "tokenizer",
     "chat",
-    "legal",
     "vision",
 )
 
@@ -174,7 +173,7 @@ _add("mist-encoder-base-ng", "encoder", "mist-encoder", extra="deeplearning",
 _add("otk-bpe-50k", "tokenizer", "otk-bpe", description="50k BPE for Nigerian languages")
 _add("otk-bpe", "tokenizer", "otk-bpe", description="Byte-level BPE: Swahili, Kinyarwanda, French, English")
 
-# ─── Chat & legal LLMs ───────────────────────────────────────────────────────
+# ─── Chat LLMs ───────────────────────────────────────────────────────────────
 _add("mist-mini-8b", "chat", "mist", repo="olaverse/MIST-Mini-8B", extra="deeplearning",
      description="8B general chat model (Llama 3.1 merge)")
 _add("mist-mini-8b-thinking", "chat", "mist", repo="olaverse/MIST-Mini-8B-Thinking", extra="deeplearning",
@@ -185,8 +184,6 @@ _add("mist-1-140b", "chat", "mist", repo="olaverse/MIST-1-140B", extra="deeplear
      description="140B general chat model (MIST-1-70B frankenmerge)")
 _add("mist-1-140b-4bit", "chat", "mist", repo="olaverse/MIST-1-140B-4bit", extra="deeplearning",
      description="MIST-1-140B quantized to 4-bit (about 70 GB of GPU memory)")
-_add("legal-peace-v1.0", "legal", "legal-peace", extra="legal",
-     description="Mistral-7B contract analysis model")
 
 # ─── Vision ──────────────────────────────────────────────────────────────────
 _add("prism-upscaler-2x", "vision", "prism", extra="vision", description="2x image upscaler (FSRCNN)")

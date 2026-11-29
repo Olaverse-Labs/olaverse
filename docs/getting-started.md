@@ -19,7 +19,6 @@ Add an extra for the models that need more:
 | `olaverse[vision]` | PyTorch, torchvision, Pillow | The Prism image models |
 | `olaverse[data]` | datasets | `load_dataset` |
 | `olaverse[hosted]` | openai | MIST through Featherless or your own vLLM server |
-| `olaverse[legal]` | unsloth | `LegalPeace` |
 
 Combine extras with commas: `pip install "olaverse[deeplearning,onnx]"`.
 
@@ -69,7 +68,7 @@ info = model_info("purplemist-mini-2.0")
 info.repo, info.task, info.extra      # 'olaverse/PurpleMIST-Mini-2.0', 'decisions', 'deeplearning'
 ```
 
-Tasks: `diacritics`, `language-id`, `decisions`, `extraction`, `question-generation`, `title-generation`, `embeddings`, `reranking`, `encoder`, `tokenizer`, `chat`, `legal`, `vision`.
+Tasks: `diacritics`, `language-id`, `decisions`, `extraction`, `question-generation`, `title-generation`, `embeddings`, `reranking`, `encoder`, `tokenizer`, `chat`, `vision`.
 
 The [model catalog](models.md) lists all of them.
 

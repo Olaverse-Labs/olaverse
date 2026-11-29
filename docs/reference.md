@@ -114,8 +114,6 @@ Guide: [Chat models](chat-models.md)
 
 ::: olaverse.llm.MIST
 
-::: olaverse.llm.LegalPeace
-
 ---
 
 ## Vision

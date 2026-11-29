@@ -2,7 +2,7 @@ import os
 import json
 import math
 import re
-from olaverse.utils.downloader import get_model_path
+from olaverse.hub import get_model_path
 
 _MODEL_CACHE = {}
 

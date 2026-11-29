@@ -57,6 +57,13 @@ MISTQuestionGenerator("mist-qg-1.1").generate(passage, n=2, language="hau", ques
 
 - The hosted-client docs showed decision questions with an `options` key. The API, like the models, takes `instructions` and `criteria`.
 
+### Documentation
+
+- The docs are reorganised by task: one guide per task (diacritics, language identification, decisions, extraction, and so on), each covering every model for it, local and hosted. The separate "Models" and "API Reference" pages, which described the same things twice and had drifted apart, are merged. Old URLs redirect to the new pages.
+- The model catalog is generated from `olaverse/registry.py` when the docs build, so it always matches the code.
+- Every example output was checked against the code; several were wrong (tokenizer IDs, normalizer, stopword and PII examples) and now show what the library actually returns.
+- Version labels ("New in v0.1.5") are gone from the guides; this changelog records when things arrived.
+
 ### Internal
 
 - `olaverse.utils.downloader` moved to `olaverse.hub`. The old path is an alias for the same module, so imports and `mock.patch` targets keep working.
@@ -210,7 +217,7 @@ The SDK reads that capability off the graph rather than assuming it, so a pinned
 
 Documents are handled natively with overlapping sliding windows — no sentence splitting needed. URLs, emails, `@handles` and `CONSTANT_NAMES` pass through untouched, and marks already present in the input are never silently deleted.
 
-Full guide: **[DiacTag →](models/diactag.md)**
+Full guide: **[DiacTag →](diacritics.md)**
 
 #### `diacnet-1.1`
 

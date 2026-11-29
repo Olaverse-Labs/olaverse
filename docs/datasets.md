@@ -1,8 +1,8 @@
 # Datasets
 
-The Olaverse SDK gives you direct access to every public [olaverse dataset on Hugging Face](https://huggingface.co/olaverse) — the training and evaluation data behind the MIST rerankers, `mist-qg-1.5b`, `lid-lite-25`, and `diacnet-1.0`.
+Load the public [Olaverse datasets](https://huggingface.co/olaverse) in one line: the training and evaluation data behind the rerankers, `mist-qg-1.5b`, `lid-lite-25` and the diacritics models.
 
-Dataset loading is a thin wrapper around the Hugging Face `datasets` library, with short names, config validation, and helpful errors.
+`load_dataset` wraps the Hugging Face `datasets` library, adding short names, config checks and clearer errors.
 
 ## Install
 
@@ -10,7 +10,7 @@ Dataset loading is a thin wrapper around the Hugging Face `datasets` library, wi
 pip install olaverse[data]
 ```
 
-## Quick Start
+## Quick start
 
 ```python
 from olaverse import load_dataset, list_datasets, dataset_info
@@ -33,9 +33,9 @@ ds[0]
 #    'reference': 'Títí di ìgbà tí ó máa fi kó ẹrù rẹ̀ lọ pátápátá, ...'}
 ```
 
-`load_dataset` accepts either the short name (`"diacbench"`) or the full repo ID (`"olaverse/diacbench"`), and passes extra keyword arguments straight through to `datasets.load_dataset` — e.g. `streaming=True` for large datasets.
+`load_dataset` takes the short name (`"diacbench"`) or the full repo ID (`"olaverse/diacbench"`). Other keyword arguments go straight to `datasets.load_dataset`, for example `streaming=True` for large datasets.
 
-## Available Datasets
+## Available datasets
 
 | Dataset | Task | Languages | Configs | Splits |
 |---|---|---|---|---|
@@ -44,19 +44,19 @@ ds[0]
 | [`qg-passages-multi`](https://huggingface.co/datasets/olaverse/qg-passages-multi) | Passages + search-style questions (behind `mist-qg-1.5b`) | 25 languages | — | `train` |
 | [`reranker-triples-multi`](https://huggingface.co/datasets/olaverse/reranker-triples-multi) | Reranker triples with hard negatives | 25 languages | — | `train` |
 | [`qg-eval-multi-fresh`](https://huggingface.co/datasets/olaverse/qg-eval-multi-fresh) | Held-out question-generation eval (625 passages) | 25 languages | — | `train` |
-| [`diacbench`](https://huggingface.co/datasets/olaverse/diacbench) | DiacBench — diacritization benchmark (~1,000 pairs/language) | 10 languages | one per language: `es fr ha ig it pl pt tr vi yo` | `test` |
+| [`diacbench`](https://huggingface.co/datasets/olaverse/diacbench) | Diacritics benchmark (~1,000 pairs per language) | 10 languages | one per language: `es fr ha ig it pl pt tr vi yo` | `test` |
 
 ## Examples
 
-### Train a reranker — graded pairs or triplets
+### Train a reranker
 
 ```python
 from olaverse import load_dataset
 
-# 844k LLM-judged (query, passage, grade) pairs — cross-encoder training
+# 844k (query, passage, grade) pairs, graded by an LLM: cross-encoder training
 pairs = load_dataset("reranker-general-en-llm-judged", "pairs-graded", split="train")
 
-# 82k (query, positive, negative_1..5) triplets — bi-encoder / ColBERT training
+# 82k (query, positive, negative_1..5) triplets: bi-encoder or ColBERT training
 triplets = load_dataset("reranker-general-en-llm-judged", "triplets", split="train")
 ```
 
@@ -86,15 +86,9 @@ for row in stream:
 
 ## Errors you might see
 
-- **`ValueError: Dataset 'diacbench' requires a config`** — multi-config datasets like DiacBench need an explicit config, e.g. `load_dataset("diacbench", "yo")`.
-- **`ImportError: The 'datasets' library is required`** — install the extra: `pip install olaverse[data]`.
+- **`ValueError: Dataset 'diacbench' requires a config`**: datasets with several configs need one named, e.g. `load_dataset("diacbench", "yo")`.
+- **`ImportError: The 'datasets' library is required`**: install the extra with `pip install olaverse[data]`.
 
 ---
 
-## API Reference
-
-::: olaverse.data.load_dataset
-
-::: olaverse.data.list_datasets
-
-::: olaverse.data.dataset_info
+Full parameter lists: [API reference → Datasets](reference.md#datasets).

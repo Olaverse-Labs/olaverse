@@ -175,20 +175,25 @@ _add("otk-bpe-50k", "tokenizer", "otk-bpe", description="50k BPE for Nigerian la
 _add("otk-bpe", "tokenizer", "otk-bpe", description="Byte-level BPE: Swahili, Kinyarwanda, French, English")
 
 # ─── Chat & legal LLMs ───────────────────────────────────────────────────────
-_add("mist-mini-8b", "chat", "mist", repo="olaverse/MIST-Mini-8B", extra="deeplearning")
-_add("mist-mini-8b-thinking", "chat", "mist", repo="olaverse/MIST-Mini-8B-Thinking", extra="deeplearning")
-_add("mist-1-70b", "chat", "mist", repo="olaverse/MIST-1-70B", extra="deeplearning")
-_add("mist-1-140b", "chat", "mist", repo="olaverse/MIST-1-140B", extra="deeplearning")
-_add("mist-1-140b-4bit", "chat", "mist", repo="olaverse/MIST-1-140B-4bit", extra="deeplearning")
+_add("mist-mini-8b", "chat", "mist", repo="olaverse/MIST-Mini-8B", extra="deeplearning",
+     description="8B general chat model (Llama 3.1 merge)")
+_add("mist-mini-8b-thinking", "chat", "mist", repo="olaverse/MIST-Mini-8B-Thinking", extra="deeplearning",
+     description="MIST-Mini-8B trained to reason step by step in <think> tags")
+_add("mist-1-70b", "chat", "mist", repo="olaverse/MIST-1-70B", extra="deeplearning",
+     description="70B general chat model (Llama 3.1 merge)")
+_add("mist-1-140b", "chat", "mist", repo="olaverse/MIST-1-140B", extra="deeplearning",
+     description="140B general chat model (MIST-1-70B frankenmerge)")
+_add("mist-1-140b-4bit", "chat", "mist", repo="olaverse/MIST-1-140B-4bit", extra="deeplearning",
+     description="MIST-1-140B quantized to 4-bit (about 70 GB of GPU memory)")
 _add("legal-peace-v1.0", "legal", "legal-peace", extra="legal",
      description="Mistral-7B contract analysis model")
 
 # ─── Vision ──────────────────────────────────────────────────────────────────
-_add("prism-upscaler-2x", "vision", "prism", extra="vision")
-_add("prism-upscaler-4x", "vision", "prism", extra="vision")
-_add("prism-upscaler-max", "vision", "prism", extra="vision")
-_add("prism-denoiser", "vision", "prism", extra="vision")
-_add("prism-steganography", "vision", "prism", extra="vision")
+_add("prism-upscaler-2x", "vision", "prism", extra="vision", description="2x image upscaler (FSRCNN)")
+_add("prism-upscaler-4x", "vision", "prism", extra="vision", description="4x image upscaler (FSRCNN)")
+_add("prism-upscaler-max", "vision", "prism", extra="vision", description="Upscale to any size (LIIF)")
+_add("prism-denoiser", "vision", "prism", extra="vision", description="Removes noise, blur and JPEG artefacts (U-Net)")
+_add("prism-steganography", "vision", "prism", extra="vision", description="Hides an 8-character message in an image")
 
 
 # ─── Lookup ──────────────────────────────────────────────────────────────────

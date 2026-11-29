@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools>=61.0.0", "wheel"]
+# 77+ for the SPDX `license` expression (PEP 639).
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,12 +8,13 @@ name = "olaverse"
 version = "0.4.2"
 description = "Advanced ML infrastructure and interface to load and run all Olaverse models"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Olaverse", email = "support@olaverse.co.uk" }
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
 ]
 dependencies = [

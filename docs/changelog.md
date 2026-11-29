@@ -4,6 +4,32 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
+## Unreleased
+
+### Faster `import olaverse`
+
+`import olaverse` now takes about **2.5 ms**, down from about **120 ms**, and loads no third-party packages. Every package (`olaverse`, `olaverse.nlp`, `olaverse.llm`, ...) imports its names on first use instead of up front. The biggest saving is scipy: `olaverse.utils` used to import the audio helpers eagerly, and every model download went through it. All existing imports work unchanged.
+
+### Model registry
+
+All Olaverse models are now listed in one place, `olaverse/registry.py`, including the hosted-only releases that local support is still coming for (diacnet-2.0, diactag-2.0, lid-608, MIST-QG-1.x, MIST-Extract, PurpleMIST).
+
+```python
+from olaverse import list_models, model_info
+
+list_models(task="diacritics")              # every diacritizer
+list_models(hosted=True)                    # served by api.olaverselab.com
+model_info("olaverse/PurpleMIST-Mini-2.0")  # repo, task, local?, hosted ID, pip extra
+```
+
+Names are case-insensitive and accept the `olaverse/` prefix. `Diacritizer`'s model table is now built from the registry.
+
+### Internal
+
+- `olaverse.utils.downloader` moved to `olaverse.hub`. The old path is an alias for the same module, so imports and `mock.patch` targets keep working.
+
+---
+
 ## v0.3.1 — *Current*
 
 **Released**: 2026-08-04

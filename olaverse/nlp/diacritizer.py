@@ -32,7 +32,7 @@ import json
 import unicodedata
 import re
 from typing import List, Tuple, Union
-from olaverse.utils.downloader import get_model_path
+from olaverse.hub import get_model_path
 
 _YORUBA_MODEL_CACHE = {}
 _YORUBA_DB_MODEL_CACHE = {}
@@ -798,17 +798,17 @@ def diacritize_igbo(text, model_path=None):
     return knn_decode(text, model, {'i', 'u', 'o', 'e'})
 
 # ─── Unified Wrapper Class ───
+# Built from olaverse.registry: a new diacritizer version is one registry line.
+# Only models this version can run locally are listed; the rest are hosted-only
+# until their local runner lands.
+from olaverse import registry as _registry
+
 MODEL_REGISTRY = {
-    "diacnet-yor-viterbi": {"lang": "yo", "method": "viterbi"},
-    "diacnet-yor-db":      {"lang": "yo", "method": "knn"},
-    "diacnet-ig":          {"lang": "ig", "method": "knn"},
-    "diacnet-yor":         {"lang": "yo", "method": "bilstm"},
-    "diacnet-yor-x":       {"lang": "yo", "method": "transformer"},
-    "diacnet-1.0":         {"lang": "multi", "method": "diacnet"},
-    "diacnet-1.1":         {"lang": "multi", "method": "diacnet"},
-    "diactag-1.0":         {"lang": "multi", "method": "diactag"},
-    "auto":                {"lang": "auto", "method": "auto"},
+    name: {"lang": spec.meta["lang"], "method": spec.meta["method"]}
+    for name in _registry.list_models(task="diacritics", local=True)
+    for spec in (_registry.get(name),)
 }
+MODEL_REGISTRY["auto"] = {"lang": "auto", "method": "auto"}
 
 class Diacritizer:
     """

@@ -27,7 +27,7 @@ _DENOISER_REPO = "olaverse/prism-denoiser"
 
 def _load_remote_module(repo_id: str):
     """Download model.py from the HF repo and import it as a module."""
-    from olaverse.utils.downloader import get_model_path
+    from olaverse.hub import get_model_path
 
     model_file = get_model_path("model.py", repo_id=repo_id)
     module_name = "olaverse_prism_" + repo_id.replace("/", "_").replace(".", "_")
@@ -38,7 +38,7 @@ def _load_remote_module(repo_id: str):
 
 
 def _load_checkpoint_and_config(repo_id: str):
-    from olaverse.utils.downloader import get_model_path
+    from olaverse.hub import get_model_path
 
     ckpt_path = get_model_path("pytorch_model.pt", repo_id=repo_id)
     config_path = get_model_path("config.json", repo_id=repo_id)

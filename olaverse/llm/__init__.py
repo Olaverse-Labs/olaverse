@@ -1,13 +1,24 @@
-from olaverse.llm.legal import LegalPeace
-from olaverse.llm.detector import LIDNeural5  # re-exported from olaverse.nlp for backward compat
-from olaverse.llm.mist import MIST
-from olaverse.llm.mist_tasks import MISTTitleGenerator, MISTQuestionGenerator, QG_LANGUAGES
+"""Olaverse LLMs: MIST chat, MIST task models, LegalPeace."""
+from typing import TYPE_CHECKING
 
-__all__ = [
-    "LegalPeace",
-    "LIDNeural5",
-    "MIST",
-    "MISTTitleGenerator",
-    "MISTQuestionGenerator",
-    "QG_LANGUAGES",
-]
+from olaverse._lazy import attach as _attach
+
+_EXPORTS = {
+    "LegalPeace": ".legal",
+    "LIDNeural5": ".detector",
+    "MIST": ".mist",
+    "MISTTitleGenerator": ".mist_tasks",
+    "MISTQuestionGenerator": ".mist_tasks",
+    "QG_LANGUAGES": ".mist_tasks",
+}
+
+_SUBMODULES = ('legal', 'detector', 'mist', 'mist_tasks')
+
+__all__ = list(_EXPORTS)
+__getattr__, __dir__ = _attach(__name__, _EXPORTS, _SUBMODULES)
+
+if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
+    from olaverse.llm.legal import LegalPeace
+    from olaverse.llm.detector import LIDNeural5
+    from olaverse.llm.mist import MIST
+    from olaverse.llm.mist_tasks import MISTTitleGenerator, MISTQuestionGenerator, QG_LANGUAGES

@@ -58,7 +58,7 @@ class Tokenizer:
                 resolved_path += ".json"
 
         if resolved_path is None:
-            from olaverse.utils.downloader import get_model_path
+            from olaverse.hub import get_model_path
             try:
                 resolved_path = get_model_path(model_filename, repo_id=repo_id)
             except Exception:

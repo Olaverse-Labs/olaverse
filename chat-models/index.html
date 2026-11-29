@@ -959,17 +959,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#legalpeace" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LegalPeace
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1438,17 +1427,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#legalpeace" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LegalPeace
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1470,7 +1448,7 @@
 
 
 <h1 id="chat-models">Chat models<a class="headerlink" href="#chat-models" title="Permanent link">&para;</a></h1>
-<p>General chat models from 8B to 140B parameters (the MIST family), and LegalPeace for contract analysis.</p>
+<p>General chat models from 8B to 140B parameters: the MIST family.</p>
 <hr />
 <h2 id="mist">MIST<a class="headerlink" href="#mist" title="Permanent link">&para;</a></h2>
 <p>MIST models are merges of strong Llama 3.1 models. The <code>MIST</code> class sets the right stop tokens and sampling settings for each one; without them the models tend to repeat themselves or not stop.</p>
@@ -1555,22 +1533,8 @@
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">MIST</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"140b"</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s2">"https://your-endpoint.modal.run"</span><span class="p">)</span>       <span class="c1"># any OpenAI-compatible server</span>
 </span></code></pre></div>
 <hr />
-<h2 id="legalpeace">LegalPeace<a class="headerlink" href="#legalpeace" title="Permanent link">&para;</a></h2>
-<p>A Mistral-7B fine-tuned for contract analysis and legal reasoning, run in 4-bit.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">LegalPeace</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LegalPeace</span><span class="p">()</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">model</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"Analyze this clause: 'All disputes shall be resolved through binding "</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>               <span class="s2">"arbitration in Delaware.' What are the key implications?"</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Needs <code>pip install olaverse[legal]</code> and a GPU.</p>
-<div class="admonition warning">
-<p class="admonition-title">Research model</p>
-<p>LegalPeace is trained mostly on US legal data. Have a qualified lawyer check anything it produces.</p>
-</div>
 <hr />
-<p>Full parameter lists: <a href="../reference/#chat-models">API reference → Chat models</a>. Model cards: <a href="https://huggingface.co/olaverse/MIST-Mini-8B">MIST-Mini-8B</a> · <a href="https://huggingface.co/olaverse/MIST-Mini-8B-Thinking">MIST-Mini-8B-Thinking</a> · <a href="https://huggingface.co/olaverse/MIST-1-70B">MIST-1-70B</a> · <a href="https://huggingface.co/olaverse/MIST-1-140B">MIST-1-140B</a> · <a href="https://huggingface.co/olaverse/legal-peace-v1.0">legal-peace-v1.0</a>.</p>
+<p>Full parameter lists: <a href="../reference/#chat-models">API reference → Chat models</a>. Model cards: <a href="https://huggingface.co/olaverse/MIST-Mini-8B">MIST-Mini-8B</a> · <a href="https://huggingface.co/olaverse/MIST-Mini-8B-Thinking">MIST-Mini-8B-Thinking</a> · <a href="https://huggingface.co/olaverse/MIST-1-70B">MIST-1-70B</a> · <a href="https://huggingface.co/olaverse/MIST-1-140B">MIST-1-140B</a>.</p>
 
 
 

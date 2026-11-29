@@ -47,6 +47,7 @@ legal = [
 deeplearning = [
     "torch",
     "transformers",
+    "torchvision",     # Qwen3.5's processor (MIST-Extract, PurpleMIST-Mini-2.0) won't load without it
     "Pillow",          # image input for PurpleMIST-Mini-2.0 and MIST-Extract
 ]
 onnx = [

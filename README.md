@@ -1,4 +1,4 @@
-![Olaverse — small models, sharp focus: LID, DiacNet, MIST, Prism](docs/assets/banner.png)
+![Olaverse Lab](docs/assets/banner.png)
 
 # Olaverse Documentation
 

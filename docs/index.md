@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Olaverse — small models, sharp focus: LID, DiacNet, MIST, Prism" style="width:100%; border-radius:12px; margin-bottom:1rem;">
+<img src="assets/banner.png" alt="Olaverse Lab" style="width:100%; border-radius:12px; margin-bottom:1rem;">
 
 <div class="ov-hero">
   <div class="ov-hero-badge">v{{ olaverse_version }} — Now with Title & Question Generation</div>

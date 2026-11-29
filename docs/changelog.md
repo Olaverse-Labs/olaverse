@@ -12,7 +12,7 @@ All notable changes to the Olaverse SDK are documented here.
 
 ### Model registry
 
-All Olaverse models are now listed in one place, `olaverse/registry.py`, including the releases that are hosted-only for now (MIST-QG-1.x, MIST-Extract, PurpleMIST).
+All Olaverse models are now listed in one place, `olaverse/registry.py`, with whether each runs locally and its hosted API ID.
 
 ```python
 from olaverse import list_models, model_info
@@ -37,6 +37,25 @@ client.detect_language(texts)  # 256 per request, batches sent concurrently
 ```
 
 Lists are split into the API's batch sizes automatically. 429 and 5xx responses are retried with backoff, and each documented error has its own exception class. See [Hosted API Client](hosted-api.md).
+
+### Run PurpleMIST, MIST-Extract and MIST-QG 1.x locally
+
+```python
+from olaverse import PurpleMIST, MISTExtract, MISTQuestionGenerator
+
+PurpleMIST("purplemist-mini-2.0").decide(ticket, questions={...})          # -> Decision
+MISTExtract("mist-extract-1.0").extract(sms, template={"amount": "number"})  # -> Extraction
+MISTQuestionGenerator("mist-qg-1.1").generate(passage, n=2, language="hau", question_language="English")
+```
+
+- **`PurpleMIST`** runs PurpleMIST-Mini-2.0 (images, long context), Flash-1.0 and Mini-1.0. Questions use the hosted `/v1/decide` format and results come back as the same `Decision`.
+- **`MISTExtract`** runs MIST-Extract-1.0 and Flash-1.0 on text, images or both, with a calibrated confidence per field. Results come back as the hosted `Extraction`.
+- **`MISTQuestionGenerator("mist-qg-1.1")`** (or `"mist-qg-1.0"`) uses the 4B models' plain prompt: 324 passage languages, `question_language=` for cross-lingual questions, `n=None` to let the model decide, long passages chunked, and batched generation. The default is still `mist-qg-1.5b`.
+- The inference code for PurpleMIST and MIST-Extract is the reference implementation from each model repo, vendored under `olaverse/llm/_purplemist` and `_mist_extract`, so nothing is downloaded and executed. `olaverse[deeplearning]` now includes Pillow for image input.
+
+### Fixed
+
+- The hosted-client docs showed decision questions with an `options` key. The API, like the models, takes `instructions` and `criteria`.
 
 ### Internal
 

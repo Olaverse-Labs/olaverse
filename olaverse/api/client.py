@@ -326,9 +326,14 @@ class Client:
         Args:
             state: A message, ticket, record or transcript: string, dict or
                 list, up to 65,536 tokens. Required unless ``images`` is given.
-            questions: 1 to 64 questions keyed by your own IDs, e.g.
-                ``{"team": {"type": "choice", "options": {...}},
-                "refund": {"type": "noul"}}``. Types: ``choice``, ``noul``, ``score``.
+            questions: 1 to 64 questions keyed by your own IDs. Each has a
+                ``type`` (``choice``, ``noul`` or ``score``), ``instructions``,
+                and ``criteria``: for ``choice`` a dict of option key ->
+                description, for ``score`` a list of levels lowest first, for
+                ``noul`` optional ``{"true": ..., "false": ...}`` descriptions.
+                e.g. ``{"team": {"type": "choice", "instructions": "Which team?",
+                "criteria": {"billing": "payments", "tech": None}},
+                "refund": {"type": "noul", "instructions": "Asks for money back."}}``.
             images: Up to 16 images (bytes, paths, base64 or data URLs).
             model: ``"purplemist-mini-2.0"`` (server default).
         """

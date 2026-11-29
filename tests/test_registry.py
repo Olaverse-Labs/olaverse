@@ -42,8 +42,8 @@ def test_filters():
     diac = registry.list_models(task="diacritics")
     assert "diactag-2.0" in diac and "lid-lite-5" not in diac
     assert registry.list_models(task="diacritics", local=False) == []
-    assert set(registry.list_models(local=False)) >= {
-        "mist-qg-1.1", "mist-extract-1.0", "purplemist-mini-2.0"}
+    # Every model runs locally except the llama.cpp GGUF build.
+    assert registry.list_models(local=False) == ["mist-qg-1.1-gguf"]
     hosted = registry.list_models(hosted=True)
     # Model IDs served by api.olaverselab.com per docs.olaverselab.com/reference/models
     assert set(hosted) == {
@@ -74,6 +74,11 @@ def test_every_hardcoded_repo_is_registered():
     datasets = set(_dataset_names())
     missing = set()
     for path in PKG.rglob("*.py"):
+        # Vendored upstream code (olaverse/<pkg>/_name/) is kept verbatim,
+        # docstring examples included, so it is not ours to register.
+        if any(part.startswith("_") and not part.endswith(".py")
+               for part in path.relative_to(PKG).parts[:-1]):
+            continue
         for repo in pattern.findall(path.read_text(encoding="utf-8")):
             key = repo.lower()
             if key in datasets:

@@ -47,6 +47,7 @@ legal = [
 deeplearning = [
     "torch",
     "transformers",
+    "Pillow",          # image input for PurpleMIST-Mini-2.0 and MIST-Extract
 ]
 onnx = [
     "onnxruntime",

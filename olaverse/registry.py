@@ -143,10 +143,8 @@ _add("lid-neural-608", "language-id", "lid-neural", hosted="lid-neural-608",
 # ─── Question & title generation ─────────────────────────────────────────────
 _add("mist-qg-1.5b", "question-generation", "mist-qg", extra="deeplearning",
      description="Qwen2.5 question generator, 25+ languages (superseded by mist-qg-1.1)")
-_add("mist-qg-1.0", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.0",
-     local=False, extra="deeplearning", description="4B Qwen3.5 question generator, 324 languages")
-_add("mist-qg-1.1", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.1",
-     local=False, hosted="mist-qg-1.1", extra="deeplearning",
+_add("mist-qg-1.0", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.0", extra="deeplearning", description="4B Qwen3.5 question generator, 324 languages")
+_add("mist-qg-1.1", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.1", hosted="mist-qg-1.1", extra="deeplearning",
      description="Fine-tune of mist-qg-1.0 with controllable question count and language")
 _add("mist-qg-1.1-gguf", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.1-GGUF",
      local=False, description="GGUF quantizations of mist-qg-1.1 for llama.cpp")
@@ -154,17 +152,12 @@ _add("mist-tg-0.3b", "title-generation", "mist-tg", extra="deeplearning",
      description="300M ByT5 title generator")
 
 # ─── Extraction & decisions ──────────────────────────────────────────────────
-_add("mist-extract-1.0", "extraction", "mist-extract", repo="olaverse/MIST-Extract-1.0",
-     local=False, hosted="mist-extract-1.0", extra="deeplearning",
+_add("mist-extract-1.0", "extraction", "mist-extract", repo="olaverse/MIST-Extract-1.0", hosted="mist-extract-1.0", extra="deeplearning",
      description="4B document-to-JSON extractor with per-field confidence")
-_add("mist-extract-flash-1.0", "extraction", "mist-extract", repo="olaverse/MIST-Extract-Flash-1.0",
-     local=False, extra="deeplearning", description="2B faster mist-extract-1.0")
-_add("purplemist-flash-1.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Flash-1.0",
-     local=False, extra="deeplearning", description="7.9B System One decision model")
-_add("purplemist-mini-1.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Mini-1.0",
-     local=False, extra="deeplearning", description="4B System One decision model")
-_add("purplemist-mini-2.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Mini-2.0",
-     local=False, hosted="purplemist-mini-2.0", extra="deeplearning",
+_add("mist-extract-flash-1.0", "extraction", "mist-extract", repo="olaverse/MIST-Extract-Flash-1.0", extra="deeplearning", description="2B faster mist-extract-1.0")
+_add("purplemist-flash-1.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Flash-1.0", extra="deeplearning", description="7.9B System One decision model")
+_add("purplemist-mini-1.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Mini-1.0", extra="deeplearning", description="4B System One decision model")
+_add("purplemist-mini-2.0", "decisions", "purplemist", repo="olaverse/PurpleMIST-Mini-2.0", hosted="purplemist-mini-2.0", extra="deeplearning",
      description="4B multimodal System One decision model, long context")
 
 # ─── Retrieval & encoders ────────────────────────────────────────────────────

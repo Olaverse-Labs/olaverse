@@ -298,4 +298,118 @@ Three guards fire automatically:
 - `amh`, `som`, and `sna` warn as the model card's lower-confidence languages
   (exposed as `olaverse.llm.mist_tasks.QG_WEAK_LANGUAGES`)
 
+### MIST-QG 1.x — 324 languages, cross-lingual
+
+**Model Cards**: [olaverse/MIST-QG-1.1](https://huggingface.co/olaverse/MIST-QG-1.1) · [olaverse/MIST-QG-1.0](https://huggingface.co/olaverse/MIST-QG-1.0)
+
+Pass the model name to use the 4B MIST-QG 1.x models. They read passages in 324
+languages and can write the questions in another language. The default
+`MISTQuestionGenerator()` is still `mist-qg-1.5b`.
+
+```python
+qg = MISTQuestionGenerator("mist-qg-1.1")
+
+qg.generate(hausa_passage, n=2, language="hau", question_language="English")
+qg.generate(passage, n=None, language="English")      # let the model decide how many
+qg.generate_batch(passages, n=3, language="yo")        # batched generate calls
+```
+
+- **Question languages.** Any passage can go to English or French. English or
+  French passages can also go to 30 languages (Spanish, Arabic, Hindi, Chinese,
+  Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Somali and more; see the model
+  card), and between any two of those 30.
+- **How many.** Cross-lingual requests return 1 to 5 questions exactly as asked.
+  Same-language requests above 2 may return fewer when the passage doesn't
+  support more distinct questions. Exact repeats are dropped.
+- **Long passages** are split at about 2,000 characters on word boundaries. A
+  requested `n` is spread over the chunks in order, at most 5 per chunk.
+- Sampling uses the model card's `temperature=0.3, top_p=0.9`; pass
+  `temperature=0` for greedy, repeatable output.
+- `MISTQuestionGenerator.build_prompt(...)` returns the exact prompt, for vLLM
+  or llama.cpp (`olaverse/MIST-QG-1.1-GGUF`).
+
+The hosted API serves `mist-qg-1.1` too: `olaverse.Client().generate_questions(...)`.
+
 ::: olaverse.llm.MISTQuestionGenerator
+
+---
+
+## PurpleMIST — Typed Decisions
+
+**Model Cards**: [olaverse/PurpleMIST-Mini-2.0](https://huggingface.co/olaverse/PurpleMIST-Mini-2.0) · [Flash-1.0](https://huggingface.co/olaverse/PurpleMIST-Flash-1.0) · [Mini-1.0](https://huggingface.co/olaverse/PurpleMIST-Mini-1.0)
+
+A System One decision model. Give it a state (a message, ticket, record,
+transcript or, on 2.0, images) and typed questions about it. It returns a
+calibrated probability distribution for every answer, from one forward pass.
+
+```bash
+pip install olaverse[deeplearning]
+```
+
+```python
+from olaverse import PurpleMIST
+
+pm = PurpleMIST("purplemist-mini-2.0")              # or "purplemist-flash-1.0", "purplemist-mini-1.0"
+d = pm.decide(
+    {"channel": "email", "message": "I was charged twice, please refund me"},
+    questions={
+        "team": {"type": "choice", "instructions": "Which team handles this?",
+                 "criteria": {"billing": "payments and refunds", "tech": "bugs and outages"}},
+        "refund": {"type": "noul", "instructions": "The customer asks for money back."},
+        "urgency": {"type": "score", "instructions": "How urgent is it?",
+                    "criteria": ["can wait", "this week", "today", "now"]},
+    },
+)
+d["team"]["choice"], d["team"]["probabilities"]     # 'billing', {'billing': ..., 'tech': ...}
+d["refund"]["noul"]                                 # probability the statement holds
+d["urgency"]["score"]                               # expected level, 0 = lowest
+
+pm.decide("What is wrong in this screenshot?", questions=..., images=["shot.png"])   # 2.0 only
+pm.decide_many(tickets, questions=...)
+```
+
+| Model | Size | Reads images | Context |
+|---|---|---|---|
+| `purplemist-mini-2.0` | 4B | yes | ~98k tokens, never truncated |
+| `purplemist-flash-1.0` | 7.9B | no | 2,048 tokens |
+| `purplemist-mini-1.0` | 1.9B | no | 2,048 tokens |
+
+Questions use the same format as the hosted `/v1/decide`, and both return a
+`Decision`, so `olaverse.Client().decide(...)` is a drop-in swap. Local answers
+have no `confidence` or `legend` fields; the probabilities are the same
+calibrated distribution. The inference code is the reference implementation from
+the model repo, vendored so nothing is downloaded and executed.
+
+::: olaverse.llm.PurpleMIST
+
+---
+
+## MISTExtract — Documents to JSON
+
+**Model Cards**: [olaverse/MIST-Extract-1.0](https://huggingface.co/olaverse/MIST-Extract-1.0) · [MIST-Extract-Flash-1.0](https://huggingface.co/olaverse/MIST-Extract-Flash-1.0)
+
+Turns a document (text, a photo or scan, or both) into JSON shaped like your
+template, with a calibrated confidence for every field.
+
+```python
+from olaverse import MISTExtract
+
+x = MISTExtract("mist-extract-1.0")                 # or "mist-extract-flash-1.0" (2B, faster)
+r = x.extract(sms_text, template={"amount": "number", "sender": "string", "date": "date"},
+              instructions="Dates are day/month/year")
+if r.ok:
+    r["amount"], r.confidence["amount"]
+
+x.extract(template={"total": "number", "items": [{"name": "verbatim-string", "price": "number"}]},
+          image="receipt.jpg")
+x.extract_many(documents, template=template, batch_size=4)
+```
+
+Template leaf types: `verbatim-string`, `string`, `number`, `integer`, `date`,
+`date-time`, `boolean`, `["a", "b"]` (pick one), `[["a", "b"]]` (pick any),
+`["string"]` and `[{...}]` (lists). A missing value comes back as `None`. If the
+model's output is not valid JSON, `r.ok` is `False` and `r.error` says why. The
+result is the same `Extraction` the hosted `olaverse.Client().extract(...)`
+returns.
+
+::: olaverse.llm.MISTExtract

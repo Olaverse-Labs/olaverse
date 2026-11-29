@@ -94,12 +94,17 @@ If the model's output was not valid JSON, the API answers with `data=None` and d
 d = client.decide(
     ticket_text,
     questions={
-        "team": {"type": "choice", "options": {"billing": "Payments and refunds", "tech": "Bugs"}},
-        "refund": {"type": "noul"},
+        "team": {"type": "choice", "instructions": "Which team handles this?",
+                 "criteria": {"billing": "Payments and refunds", "tech": "Bugs"}},
+        "refund": {"type": "noul", "instructions": "The customer asks for money back."},
+        "urgency": {"type": "score", "instructions": "How urgent is it?",
+                    "criteria": ["can wait", "this week", "today", "now"]},
     },
 )
-d["team"]["choice"], d["refund"]["noul"]
+d["team"]["choice"], d["refund"]["noul"], d["urgency"]["score"]
 ```
+
+Each question has a `type`, `instructions`, and `criteria`: option key → description for `choice`, levels lowest first for `score`, and optional `{"true": ..., "false": ...}` descriptions for `noul`. The same questions work locally with `olaverse.PurpleMIST`.
 
 ## Errors
 

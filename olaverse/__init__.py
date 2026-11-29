@@ -47,6 +47,8 @@ _EXPORTS = {
     "MISTTitleGenerator": ".llm",
     "MISTQuestionGenerator": ".llm",
     "QG_LANGUAGES": ".llm",
+    "PurpleMIST": ".llm",
+    "MISTExtract": ".llm",
     # Speech (Experimental)
     "TTSPipeline": ".speech",
     "BaseAcousticModel": ".speech",
@@ -81,7 +83,9 @@ if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
         YORUBA_STOPWORDS, IGBO_STOPWORDS, HAUSA_STOPWORDS, PIDGIN_STOPWORDS,
         get_stopwords, filter_stopwords,
     )
-    from olaverse.llm import LegalPeace, MIST, MISTTitleGenerator, MISTQuestionGenerator, QG_LANGUAGES
+    from olaverse.llm import (
+        LegalPeace, MIST, MISTTitleGenerator, MISTQuestionGenerator, QG_LANGUAGES, PurpleMIST, MISTExtract,
+    )
     from olaverse.speech import TTSPipeline, BaseAcousticModel, BaseVocoder, ExperimentalWarning
     from olaverse.vision import PrismUpscaler, PrismDenoiser, PrismSteganography
     from olaverse.data import load_dataset, list_datasets, dataset_info

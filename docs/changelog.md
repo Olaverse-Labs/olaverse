@@ -12,7 +12,7 @@ All notable changes to the Olaverse SDK are documented here.
 
 ### Model registry
 
-All Olaverse models are now listed in one place, `olaverse/registry.py`, including the hosted-only releases that local support is still coming for (diacnet-2.0, diactag-2.0, lid-608, MIST-QG-1.x, MIST-Extract, PurpleMIST).
+All Olaverse models are now listed in one place, `olaverse/registry.py`, including the releases that are hosted-only for now (MIST-QG-1.x, MIST-Extract, PurpleMIST).
 
 ```python
 from olaverse import list_models, model_info
@@ -30,7 +30,89 @@ Names are case-insensitive and accept the `olaverse/` prefix. `Diacritizer`'s mo
 
 ---
 
-## v0.3.1 — *Current*
+## v0.4.1 — *Unreleased*
+
+**Status**: prepared 2026-10-06, not yet published. Replace this line with the release date when the tag is pushed.
+
+The 608-language identification models, and fixes for downloads that left a broken file behind. This is mostly a bug-fix release, but it also adds two new classes (`LIDLite608`, `LIDNeural608`); nothing existing changes behaviour except where a bug is fixed. It also refreshes the PyPI project page: the README shipped in 0.4.0 still said the 2.0 models were private and needed a login, and PyPI renders the README from the uploaded distribution.
+
+### New Features
+
+#### `LIDLite608` and `LIDNeural608` — language identification for 608 languages
+
+```python
+from olaverse import LIDLite608, LIDNeural608
+
+LIDLite608().predict("Ẹ kú àárọ̀, ṣé dáadáa ni?")                 # → 'yor_Latn'  (fastText, CPU, 37 MB)
+LIDNeural608(mode="traffic").predict_batch(["Good morning", "Habari za asubuhi"])
+# → ['eng_Latn', 'swh_Latn']                                       (mmBERT, 140M)
+```
+
+- 608 languages across 36 scripts plus a `zxx_Zxxx` noise class, African-first. Labels are ISO 639-3 plus ISO 15924 script (`yor_Latn`); the 5- and 25-language classes keep returning bare codes.
+- **Two modes** (`mode=`): `"coverage"` (default; every language equally likely, for corpus building and low-resource mining) and `"traffic"` (scores shifted by each language's real-world frequency via the models' `priors.json`, for user input and routing).
+- `LIDLite608` needs `olaverse[lid]`; `LIDNeural608` needs `olaverse[deeplearning]` and, per its model card, `transformers>=5.14` (an older version fails with an error that says so). `LIDNeural608` takes `device=` and loads in bfloat16 on CUDA; it reads up to 512 tokens.
+- Input is collapsed to one line, as both models expect; empty text raises `ValueError`.
+- `LIDLite608` works with NumPy 2, where fasttext-wheel's own `predict()` fails (`Unable to avoid copy`). `LIDLite25` still calls that method and is unchanged.
+- The shared transformer base class gained small hooks (`max_length`, `device`, probability and text-preparation hooks). Their defaults leave `LIDNeural5`, `LIDNeural5_1` and `LIDNeural25` behaving exactly as before.
+
+### Fixed
+
+- **A dropped download no longer leaves a broken file in the cache.** `get_model_path()` used to open the final cache path before downloading, so a connection that died mid-transfer left an empty or partial file there; the next call found it, returned it, and loading failed with `EOFError: Ran out of input`. Downloads now stream in 1 MB chunks into `<file>.part`, are retried up to 5 times after a drop (each retry resumes with a `Range` request from the bytes already on disk), are checked against the server's `Content-Length`, and are moved into place with `os.replace()` only when complete. An unfinished `.part` file is resumed by the next call, and a server that ignores `Range` just restarts the file. A **0-byte file counts as missing**, in the cache, in `OLAVERSE_MODELS_DIR` and in the bundled models folder, so a cache already damaged by an earlier release repairs itself. Reads that stall for 60 seconds are abandoned and retried instead of hanging.
+- **A failed ONNX download is no longer reported as "No ONNX export found".** The diactag loader's optional lookups swallowed every error and returned "not there". Only a 404 means that now; a dropped connection, a 401 on a private repository or a 5xx is raised with its original message. This also covers `calibration.json`, where a failed download used to fall back silently to temperature 1.0.
+- **`LIDLite25` works with NumPy 2.** fasttext-wheel's `predict()` fails there with `Unable to avoid copy while creating an array`; `LIDLite25` now uses the same fallback as `LIDLite608`. Any other error from fastText is raised as before.
+
+### Changed
+
+- `get_model_path()` raises `ModelNotFoundError` for a 404 and `ModelDownloadError` for any other download failure, both with a `status` attribute. They subclass `RuntimeError`, so existing `except RuntimeError` handlers keep working, and the message is the same as before.
+
+---
+
+## v0.4.0
+
+**Released**: 2026-10-06
+
+Arabic, and three new models: `diactag-2.0`, `diacnet-2.0` and `diacnet-mini-2.0`. Everything that worked on 0.3.1 — `diactag-1.0`, `diacnet-1.0`/`1.1` and the small Yoruba/Igbo models — behaves exactly as before.
+
+### New Features
+
+#### `diactag-2.0` — the per-character tagger, now with Arabic
+
+```python
+from olaverse.nlp import Diacritizer
+
+d = Diacritizer(model="diactag-2.0", lang="ar")          # "ar" or "ara"
+d.restore("ذهب الطالب إلى المدرسة في الصباح")
+Diacritizer(model="diactag-2.0", lang="ar", case_endings=False)
+```
+
+- 11 languages: the original ten plus Arabic (`ara`/`ar`; the LID head detects it too). Label space spec 2.0.0 — 986 characters, 18 shape classes, 15 tone classes. Harakat, tanwīn and sukūn are tone; shadda and dagger alif are shape; hamza letters (أ إ آ ؤ ئ) are spelling and are never added or removed.
+- **`case_endings=`** (constructor and per call, default `True`). `False` drops the vowel / tanwīn / sukūn on each word's last Arabic letter, keeping shadda; a mark you typed yourself is left alone. No effect on other languages. On `diactag-1.0`, which has no Arabic, it raises.
+- **Spec-gated decoding.** The SDK now ships two vendored copies of the decoding code, `olaverse.nlp._diactag` (spec 1.2.0, untouched) and `olaverse.nlp._diactag2` (spec 2.0.0, ported from the code in the model repo). Which one decodes a checkpoint is decided by the `spec_version` in its `labels.json`, so `diactag-1.0` keeps running on the code it was built with. The exact-match check in `LabelSpace.load` is unchanged: a 1.1.0 or 2.1.0 file is rejected, and an unknown major version fails with an error naming the specs involved.
+- `DiacTagDecoder(ckpt=None)` now picks the release's own checkpoint (`ckpt_final.pt` for 2.0; `ckpt_120000.pt` for 1.0, as before).
+
+#### `diacnet-2.0` and `diacnet-mini-2.0` — ByT5 text-to-text, 11 languages
+
+- Prompt format `<tag> [g: word=meaning] text`. Tags: `yor ibo hau vie pol tur por spa fra ita ara ara-nocase auto`; `lang=None` sends `<auto>`. ISO-639-1 codes are accepted.
+- **Meaning hints** — `restore(text, hints={"ranh": "free (time)"})` (or a list of `"word=meaning"` strings).
+- **Output alignment, on by default (`aligned=True`).** Your letters are kept and only the model's marks are taken, so the output strips back to your input. `aligned=False` returns the raw generation (which can also repair typos, and may change a letter). Alignment protects letters, not marks: a mark you typed can still be replaced by the model's choice. Also available standalone as `olaverse.nlp.align_marks`.
+- Text is chunked at ~300 characters on spaces, decoded greedily (`num_beams=1`, `max_new_tokens = 2 × input tokens + 16`), NFC-normalised and rejoined with single spaces.
+- **Batching** — `Diacritizer.restore_batch(texts, ...)` pools the chunks of many texts, sorts them by length and decodes them in batches padded to the longest. `device=` (`"cpu"`, `"cuda"`, `"mps"`, `"auto"`) and `batch_size=`; weights load in bfloat16 on CUDA and float32 elsewhere.
+- New public helpers in `olaverse.nlp.diacnet_utils`: `align`, `strip_marks`, `chunk_text`, `build_hint`, `resolve_tag`.
+
+#### Also
+
+- `MISTQuestionGenerator.build_messages(passage, n, language)` — public, static (no model load) helper returning the exact system + user chat messages `generate` sends. Use it to run the teacher prompt against your own endpoint without importing private names.
+- `Diacritizer.restore_batch` works on every model; on the non-batching ones it restores each text in turn.
+
+### Compatibility
+
+- `diacnet-1.0`/`1.1` keep their prompt format, sentence splitting and raw output. They accept `aligned=True` as an opt-in; it is `False` by default, so existing output does not change.
+- `Diacritizer.restore(...)` gained the keyword arguments `case_endings`, `aligned` and `hints`, appended after the existing ones. Passing one to a model that does not support it raises `ValueError`.
+- `DiacTagDecoder.normalize_language` errors now name the model they came from instead of always saying `diactag-1.0`.
+
+---
+
+## v0.3.1
 
 **Released**: 2026-08-04
 

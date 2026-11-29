@@ -20,7 +20,8 @@ def attach(package: str, exports: Dict[str, str],
     Args:
         package: The package's ``__name__``.
         exports: Public name -> module path relative to ``package``
-            (e.g. ``{"Diacritizer": ".diacritizer"}``) or absolute.
+            (e.g. ``{"Diacritizer": ".diacritizer"}``) or absolute. Use
+            ``".module:attr"`` when the public name is an alias of ``attr``.
         submodules: Subpackage/module names reachable as attributes
             (``olaverse.nlp``), imported on first access.
     """
@@ -28,8 +29,9 @@ def attach(package: str, exports: Dict[str, str],
 
     def __getattr__(name: str):
         if name in exports:
-            module = importlib.import_module(exports[name], package)
-            value = getattr(module, name)
+            target, _, attr = exports[name].partition(":")
+            module = importlib.import_module(target, package)
+            value = getattr(module, attr or name)
         elif name in submodules:
             value = importlib.import_module(f"{package}.{name}")
         else:

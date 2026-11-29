@@ -10,7 +10,7 @@ import pytest
 from olaverse import registry
 
 PKG = Path(__file__).resolve().parent.parent / "olaverse"
-PACKAGES = ["olaverse", "olaverse.nlp", "olaverse.llm", "olaverse.speech",
+PACKAGES = ["olaverse", "olaverse.api", "olaverse.nlp", "olaverse.llm", "olaverse.speech",
             "olaverse.vision", "olaverse.data", "olaverse.utils"]
 
 

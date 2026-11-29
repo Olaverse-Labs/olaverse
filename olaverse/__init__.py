@@ -63,9 +63,12 @@ _EXPORTS = {
     # Model registry
     "list_models": ".registry",
     "model_info": ".registry",
+    # Hosted API
+    "Client": ".api",
+    "APIError": ".api",
 }
 
-_SUBMODULES = ("nlp", "llm", "speech", "vision", "data", "utils", "registry", "hub")
+_SUBMODULES = ("nlp", "llm", "speech", "vision", "data", "utils", "registry", "hub", "api")
 
 __all__ = list(_EXPORTS)
 __getattr__, __dir__ = _attach(__name__, _EXPORTS, _SUBMODULES)
@@ -83,3 +86,4 @@ if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
     from olaverse.vision import PrismUpscaler, PrismDenoiser, PrismSteganography
     from olaverse.data import load_dataset, list_datasets, dataset_info
     from olaverse.registry import list_models, model_info
+    from olaverse.api import Client, APIError

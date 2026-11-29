@@ -128,6 +128,7 @@ nav:
   - Benchmarks: benchmarks.md
   - Solutions: solutions.md
   - API Reference:
+      - Hosted API Client: hosted-api.md
       - NLP & Tokenization: nlp.md
       - Language Models: llm.md
       - Vision: vision.md

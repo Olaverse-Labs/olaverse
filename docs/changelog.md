@@ -4,6 +4,14 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
+## Unreleased
+
+### Packaging
+
+- The licence is declared as an SPDX expression (`license = "Apache-2.0"`, PEP 639) instead of the deprecated `License ::` classifier, which recent setuptools warned about on every build. Building from source now needs setuptools 77 or newer, and so Python 3.9 or newer; installing the published wheel is unaffected.
+
+---
+
 ## v0.4.2 — *Current*
 
 **Released**: 2026-11-29

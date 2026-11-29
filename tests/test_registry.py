@@ -41,8 +41,9 @@ def test_every_entry_is_well_formed():
 def test_filters():
     diac = registry.list_models(task="diacritics")
     assert "diactag-2.0" in diac and "lid-lite-5" not in diac
-    assert set(registry.list_models(task="diacritics", local=False)) == {
-        "diacnet-2.0", "diacnet-mini-2.0", "diactag-2.0"}
+    assert registry.list_models(task="diacritics", local=False) == []
+    assert set(registry.list_models(local=False)) >= {
+        "mist-qg-1.1", "mist-extract-1.0", "purplemist-mini-2.0"}
     hosted = registry.list_models(hosted=True)
     # Model IDs served by api.olaverselab.com per docs.olaverselab.com/reference/models
     assert set(hosted) == {
@@ -62,8 +63,9 @@ def test_diacritizer_registry_is_derived_from_central_registry():
     from olaverse.nlp.diacritizer import MODEL_REGISTRY
     local = registry.list_models(task="diacritics", local=True)
     assert list(MODEL_REGISTRY) == local + ["auto"]
-    # Hosted-only versions must not be constructible locally yet.
-    assert "diacnet-2.0" not in MODEL_REGISTRY
+    assert MODEL_REGISTRY["diacnet-2.0"] == {"lang": "multi", "method": "diacnet2"}
+    # A model with no local runner is not constructible.
+    assert "mist-extract-1.0" not in MODEL_REGISTRY
 
 
 def test_every_hardcoded_repo_is_registered():

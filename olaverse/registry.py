@@ -112,12 +112,15 @@ _add("diacnet-1.1", "diacritics", "diacnet", lang="multi", method="diacnet",
      extra="deeplearning", description="diacnet-1.0 trained on a larger corpus")
 _add("diactag-1.0", "diacritics", "diactag", lang="multi", method="diactag",
      extra="deeplearning", description="Per-character tagger, 10 languages, cannot corrupt text")
-_add("diacnet-2.0", "diacritics", "diacnet", local=False, hosted="diacnet-2.0",
-     extra="deeplearning", description="582M ByT5 restorer, 11 languages incl. Arabic")
-_add("diacnet-mini-2.0", "diacritics", "diacnet", local=False, hosted="diacnet-mini-2.0",
-     extra="deeplearning", description="Smaller diacnet-2.0, 11 languages")
-_add("diactag-2.0", "diacritics", "diactag", local=False, hosted="diactag-2.0",
-     extra="onnx", description="37.9M per-character tagger, 11 languages incl. Arabic")
+_add("diactag-2.0", "diacritics", "diactag", lang="multi", method="diactag",
+     hosted="diactag-2.0", extra="deeplearning",
+     description="37.9M per-character tagger, 11 languages incl. Arabic ([onnx] for int8)")
+_add("diacnet-2.0", "diacritics", "diacnet", lang="multi", method="diacnet2",
+     hosted="diacnet-2.0", extra="deeplearning",
+     description="582M ByT5 restorer, 11 languages incl. Arabic, aligned output")
+_add("diacnet-mini-2.0", "diacritics", "diacnet", lang="multi", method="diacnet2",
+     hosted="diacnet-mini-2.0", extra="deeplearning",
+     description="Smaller diacnet-2.0, 11 languages")
 
 # ─── Language identification ─────────────────────────────────────────────────
 _add("lid-lite-5", "language-id", "lid-lite",
@@ -132,9 +135,9 @@ _add("lid-neural-25.1", "language-id", "lid-neural", extra="deeplearning",
      description="XLM-R LID, 25 languages, tuned on passages")
 _add("lid-neural-25.2", "language-id", "lid-neural", extra="deeplearning",
      description="XLM-R LID, 25 languages, tuned on questions")
-_add("lid-lite-608", "language-id", "lid-lite", local=False, hosted="lid-lite-608",
+_add("lid-lite-608", "language-id", "lid-lite", hosted="lid-lite-608",
      extra="lid", description="fastText LID, 608 languages")
-_add("lid-neural-608", "language-id", "lid-neural", local=False, hosted="lid-neural-608",
+_add("lid-neural-608", "language-id", "lid-neural", hosted="lid-neural-608",
      extra="deeplearning", description="mmBERT LID, 608 languages")
 
 # ─── Question & title generation ─────────────────────────────────────────────

@@ -56,6 +56,10 @@ MISTQuestionGenerator("mist-qg-1.1").generate(passage, n=2, language="hau", ques
 ### Fixed
 
 - The hosted-client docs showed decision questions with an `options` key. The API, like the models, takes `instructions` and `criteria`.
+- **`TTSNormalizer` reads numbers and money properly.** `"₦1,200"` used to come out as `'₦ ọ̀kan , éjì òdo òdo'`: digit by digit, with the comma and the currency symbol left in. Thousands separators and decimals are now part of one number, and the currency is spoken after the amount. Nigerian Pidgin reads whole numbers as English words (`"₦1,200.50"` → `'one thousand two hundred naira fifty kobo'`). Yorùbá and Igbo still read digits one by one, because their number systems aren't implemented yet.
+- **`NaijaNormalizer` no longer changes Pidgin words.** `dey` was rewritten to `they` and `dem` to `them`; both are now kept. A lone `2` or `4` becomes "to" or "for" only when the next word makes that clear (`tell am 2 come`, `tnx 4 d help`), so `2 pikin` stays a number.
+- **`TTSNormalizer` rejects languages it has no rules for.** It used to accept any code and silently change nothing. It now raises `ValueError` for anything but `yo`, `ig` and `pcm` (`yor` and `ibo` also work).
+- **English stopwords.** `get_stopwords("eng")` returned an empty set. It now returns `ENGLISH_STOPWORDS`, which is also exported, and `"en"` works too.
 
 ### Documentation
 

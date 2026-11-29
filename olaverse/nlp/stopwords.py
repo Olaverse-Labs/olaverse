@@ -1,5 +1,5 @@
 """
-Stopword lists for Nigerian languages.
+Stopword lists for Nigerian languages and English.
 
 Each set contains high-frequency function words — pronouns, prepositions,
 conjunctions, auxiliaries, particles — that carry little semantic weight and
@@ -128,6 +128,29 @@ PIDGIN_STOPWORDS: frozenset = frozenset({
 })
 
 
+# English function words: pronouns, determiners, prepositions, conjunctions,
+# auxiliaries and their contractions. Useful for mixed Nigerian-English text.
+ENGLISH_STOPWORDS: frozenset = frozenset({
+    "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any",
+    "are", "as", "at", "be", "because", "been", "before", "being", "below", "between",
+    "both", "but", "by", "can", "could", "did", "do", "does", "doing", "down", "during",
+    "each", "few", "for", "from", "further", "had", "has", "have", "having", "he", "her",
+    "here", "hers", "herself", "him", "himself", "his", "how", "i", "if", "in", "into",
+    "is", "it", "its", "itself", "just", "me", "more", "most", "my", "myself", "no",
+    "nor", "not", "now", "of", "off", "on", "once", "only", "or", "other", "our", "ours",
+    "ourselves", "out", "over", "own", "same", "she", "should", "so", "some", "such",
+    "than", "that", "the", "their", "theirs", "them", "themselves", "then", "there",
+    "these", "they", "this", "those", "through", "to", "too", "under", "until", "up",
+    "very", "was", "we", "were", "what", "when", "where", "which", "while", "who", "whom",
+    "why", "will", "with", "would", "you", "your", "yours", "yourself", "yourselves",
+    "i'm", "you're", "he's", "she's", "it's", "we're", "they're", "i've", "you've",
+    "we've", "they've", "i'll", "you'll", "he'll", "she'll", "we'll", "they'll", "i'd",
+    "you'd", "he'd", "she'd", "we'd", "they'd", "isn't", "aren't", "wasn't", "weren't",
+    "hasn't", "haven't", "hadn't", "doesn't", "don't", "didn't", "won't", "wouldn't",
+    "can't", "cannot", "couldn't", "shouldn't", "let's", "that's", "there's", "what's",
+})
+
+
 def get_stopwords(lang: str) -> frozenset:
     """
     Return the stopword set for a language code.
@@ -135,7 +158,7 @@ def get_stopwords(lang: str) -> frozenset:
     Args:
         lang: ISO language code — ``'yor'``, ``'ibo'``, ``'hau'``, ``'pcm'``, or ``'eng'``.
               Also accepts short codes ``'yo'``, ``'ig'``, ``'ha'``.
-              English returns an empty set (use NLTK or spaCy for English stopwords).
+              ``'en'`` also works for English.
 
     Returns:
         frozenset of stopword strings (lowercased).
@@ -148,13 +171,13 @@ def get_stopwords(lang: str) -> frozenset:
         "ibo": IGBO_STOPWORDS,   "ig": IGBO_STOPWORDS,
         "hau": HAUSA_STOPWORDS,  "ha": HAUSA_STOPWORDS,
         "pcm": PIDGIN_STOPWORDS,
-        "eng": frozenset(),
+        "eng": ENGLISH_STOPWORDS, "en": ENGLISH_STOPWORDS,
     }
     code = lang.lower().strip()
     if code not in _MAP:
         raise ValueError(
             f"Language '{lang}' not recognised. "
-            f"Available: 'yor', 'ibo', 'hau', 'pcm', 'eng'."
+            f"Available: 'yor', 'ibo', 'hau', 'pcm', 'eng' (or 'yo', 'ig', 'ha', 'en')."
         )
     return _MAP[code]
 

@@ -31,6 +31,7 @@ _EXPORTS = {
     "IGBO_STOPWORDS": ".stopwords",
     "HAUSA_STOPWORDS": ".stopwords",
     "PIDGIN_STOPWORDS": ".stopwords",
+    "ENGLISH_STOPWORDS": ".stopwords",
     "get_stopwords": ".stopwords",
     "filter_stopwords": ".stopwords",
 }
@@ -48,4 +49,4 @@ if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
     from olaverse.nlp.tokenizer import Tokenizer
     from olaverse.nlp.normalization import TTSNormalizer, NaijaNormalizer
     from olaverse.nlp.retrieval import Reranker, Embedder
-    from olaverse.nlp.stopwords import YORUBA_STOPWORDS, IGBO_STOPWORDS, HAUSA_STOPWORDS, PIDGIN_STOPWORDS, get_stopwords, filter_stopwords
+    from olaverse.nlp.stopwords import YORUBA_STOPWORDS, IGBO_STOPWORDS, HAUSA_STOPWORDS, PIDGIN_STOPWORDS, ENGLISH_STOPWORDS, get_stopwords, filter_stopwords

@@ -13,7 +13,19 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
+         <loc>https://olaverse-labs.github.io/olaverse/chat-models/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
          <loc>https://olaverse-labs.github.io/olaverse/datasets/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://olaverse-labs.github.io/olaverse/decisions/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://olaverse-labs.github.io/olaverse/diacritics/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
@@ -21,35 +33,23 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
+         <loc>https://olaverse-labs.github.io/olaverse/extraction/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://olaverse-labs.github.io/olaverse/generation/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://olaverse-labs.github.io/olaverse/getting-started/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
          <loc>https://olaverse-labs.github.io/olaverse/hosted-api/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/llm/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/nlp/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/roadmap/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/solutions/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/speech/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/utils/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
-         <loc>https://olaverse-labs.github.io/olaverse/vision/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/language-id/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
@@ -57,35 +57,35 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/diacnet/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/reference/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/diactag/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/retrieval/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/language-detection/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/roadmap/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/legalpeace/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/speech/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/mist/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/text-tools/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/prism/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/tokenizers/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/retrieval/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/use-cases/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://olaverse-labs.github.io/olaverse/models/tokenizers/</loc>
+         <loc>https://olaverse-labs.github.io/olaverse/vision/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
 </urlset>

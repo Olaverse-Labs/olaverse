@@ -29,7 +29,6 @@ _SECTIONS = [
     ("encoder", "Encoders", "retrieval.md"),
     ("tokenizer", "Tokenizers", "tokenizers.md"),
     ("chat", "Chat models", "chat-models.md"),
-    ("legal", "Legal", "chat-models.md"),
     ("vision", "Vision", "vision.md"),
 ]
 

@@ -31,7 +31,7 @@ pip install olaverse
 | Search | Reranking, and cross-lingual embeddings for Hausa, Yorùbá and Igbo. | [Retrieval](https://Olaverse-Labs.github.io/olaverse/retrieval/) |
 | Tokenize | BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](https://Olaverse-Labs.github.io/olaverse/tokenizers/) |
 | Clean text | Text-to-speech normalization, stopwords, PII masking. | [Text tools](https://Olaverse-Labs.github.io/olaverse/text-tools/) |
-| Chat | MIST chat models from 8B to 140B, and LegalPeace for contracts. | [Chat models](https://Olaverse-Labs.github.io/olaverse/chat-models/) |
+| Chat | MIST chat models from 8B to 140B. | [Chat models](https://Olaverse-Labs.github.io/olaverse/chat-models/) |
 | Process images | Upscaling, denoising and steganography (Prism). | [Vision](https://Olaverse-Labs.github.io/olaverse/vision/) |
 
 ---
@@ -78,7 +78,6 @@ client.extract(sms_text, template={"amount": "number", "date": "date"})
 | `pip install olaverse[vision]` | The Prism image models |
 | `pip install olaverse[data]` | `load_dataset` |
 | `pip install olaverse[hosted]` | MIST through Featherless or your own server |
-| `pip install olaverse[legal]` | `LegalPeace` |
 
 ---
 

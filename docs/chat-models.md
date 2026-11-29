@@ -1,6 +1,6 @@
 # Chat models
 
-General chat models from 8B to 140B parameters (the MIST family), and LegalPeace for contract analysis.
+General chat models from 8B to 140B parameters: the MIST family.
 
 ---
 
@@ -62,24 +62,6 @@ MIST(size="140b", endpoint="https://your-endpoint.modal.run")       # any OpenAI
 
 ---
 
-## LegalPeace
-
-A Mistral-7B fine-tuned for contract analysis and legal reasoning, run in 4-bit.
-
-```python
-from olaverse import LegalPeace
-
-model = LegalPeace()
-model.load()
-model.generate("Analyze this clause: 'All disputes shall be resolved through binding "
-               "arbitration in Delaware.' What are the key implications?", max_new_tokens=300)
-```
-
-Needs `pip install olaverse[legal]` and a GPU.
-
-!!! warning "Research model"
-    LegalPeace is trained mostly on US legal data. Have a qualified lawyer check anything it produces.
-
 ---
 
-Full parameter lists: [API reference → Chat models](reference.md#chat-models). Model cards: [MIST-Mini-8B](https://huggingface.co/olaverse/MIST-Mini-8B) · [MIST-Mini-8B-Thinking](https://huggingface.co/olaverse/MIST-Mini-8B-Thinking) · [MIST-1-70B](https://huggingface.co/olaverse/MIST-1-70B) · [MIST-1-140B](https://huggingface.co/olaverse/MIST-1-140B) · [legal-peace-v1.0](https://huggingface.co/olaverse/legal-peace-v1.0).
+Full parameter lists: [API reference → Chat models](reference.md#chat-models). Model cards: [MIST-Mini-8B](https://huggingface.co/olaverse/MIST-Mini-8B) · [MIST-Mini-8B-Thinking](https://huggingface.co/olaverse/MIST-Mini-8B-Thinking) · [MIST-1-70B](https://huggingface.co/olaverse/MIST-1-70B) · [MIST-1-140B](https://huggingface.co/olaverse/MIST-1-140B).

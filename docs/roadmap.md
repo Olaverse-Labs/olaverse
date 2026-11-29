@@ -6,7 +6,15 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
-**0.4**
+**0.4.2**
+
+- The hosted API client, `olaverse.Client`
+- PurpleMIST, MIST-Extract and MIST-QG 1.x run locally
+- A model registry: `list_models()` and `model_info()`
+- Faster `import olaverse`
+- LegalPeace removed
+
+**0.4.0 and 0.4.1**
 
 - `diactag-2.0`, `diacnet-2.0` and `diacnet-mini-2.0`: 11 languages, adding Arabic
 - `LIDLite608` and `LIDNeural608`: 608-language identification
@@ -31,17 +39,6 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 - `Reranker` and `Embedder`
 - The Prism vision models
 - `load_dataset`
-
----
-
-## In progress
-
-Not yet released (see "Unreleased" in the [changelog](changelog.md)):
-
-- The hosted API client, `olaverse.Client`
-- PurpleMIST, MIST-Extract and MIST-QG 1.x run locally
-- A model registry: `list_models()` and `model_info()`
-- Faster `import olaverse`
 
 ---
 

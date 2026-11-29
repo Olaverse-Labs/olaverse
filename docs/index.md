@@ -28,7 +28,7 @@
 | Search | Reranks results and embeds Hausa, Yorùbá and Igbo text for cross-lingual search. | [Retrieval](retrieval.md) |
 | Tokenize | Byte-level BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](tokenizers.md) |
 | Clean and normalize text | Text-to-speech normalization, stopwords, PII masking. | [Text tools](text-tools.md) |
-| Chat | General MIST chat models from 8B to 140B, and LegalPeace for contracts. | [Chat models](chat-models.md) |
+| Chat | General MIST chat models from 8B to 140B. | [Chat models](chat-models.md) |
 | Process images | Upscaling, denoising and steganography. | [Vision](vision.md) |
 
 ---

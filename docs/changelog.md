@@ -24,6 +24,20 @@ model_info("olaverse/PurpleMIST-Mini-2.0")  # repo, task, local?, hosted ID, pip
 
 Names are case-insensitive and accept the `olaverse/` prefix. `Diacritizer`'s model table is now built from the registry.
 
+### Hosted API client
+
+`olaverse.Client` calls the Olaverse API at `api.olaverselab.com`: diacritics, language ID, question generation, extraction and decisions, with no GPU or downloads.
+
+```python
+from olaverse import Client
+
+client = Client()  # reads OLAVERSE_API_KEY
+client.diacritize("se eranko naa si gbo o?", language="yor")
+client.detect_language(texts)  # 256 per request, batches sent concurrently
+```
+
+Lists are split into the API's batch sizes automatically. 429 and 5xx responses are retried with backoff, and each documented error has its own exception class. See [Hosted API Client](hosted-api.md).
+
 ### Internal
 
 - `olaverse.utils.downloader` moved to `olaverse.hub`. The old path is an alias for the same module, so imports and `mock.patch` targets keep working.

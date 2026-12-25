@@ -27,6 +27,7 @@
 | Generate questions or titles | Writes the questions a passage answers, in 324 languages; or a short title for a chat. | [Questions and titles](generation.md) |
 | Search | Reranks results and embeds Hausa, Yorùbá and Igbo text for cross-lingual search. | [Retrieval](retrieval.md) |
 | Tokenize | Byte-level BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](tokenizers.md) |
+| Speak | Text to speech in ten languages, 55 voices, no GPU needed (MIST-TTS). | [Text to speech](speech.md) |
 | Clean and normalize text | Text-to-speech normalization, stopwords, PII masking. | [Text tools](text-tools.md) |
 | Chat | General MIST chat models from 8B to 140B. | [Chat models](chat-models.md) |
 | Process images | Upscaling, denoising and steganography. | [Vision](vision.md) |

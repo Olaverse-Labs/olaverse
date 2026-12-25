@@ -30,6 +30,7 @@ pip install olaverse
 | Generate questions or titles | The questions a passage answers, in 324 languages; or a short chat title. | [Questions and titles](https://Olaverse-Labs.github.io/olaverse/generation/) |
 | Search | Reranking, and cross-lingual embeddings for Hausa, Yorùbá and Igbo. | [Retrieval](https://Olaverse-Labs.github.io/olaverse/retrieval/) |
 | Tokenize | BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](https://Olaverse-Labs.github.io/olaverse/tokenizers/) |
+| Speak | Text to speech in Yorùbá, Hausa, Igbo, Pidgin, Swahili and more: ten languages, 55 voices, no GPU needed (MIST-TTS). | [Text to speech](https://Olaverse-Labs.github.io/olaverse/speech/) |
 | Clean text | Text-to-speech normalization, stopwords, PII masking. | [Text tools](https://Olaverse-Labs.github.io/olaverse/text-tools/) |
 | Chat | MIST chat models from 8B to 140B. | [Chat models](https://Olaverse-Labs.github.io/olaverse/chat-models/) |
 | Process images | Upscaling, denoising and steganography (Prism). | [Vision](https://Olaverse-Labs.github.io/olaverse/vision/) |
@@ -54,6 +55,14 @@ Diacritizer(model="diactag-2.0", lang="yor").restore("se eranko naa si gbo o?")
 # → 'ṣé ẹranko náà sì gbọ́ ọ?'
 ```
 
+Turn text into speech in ten languages (`pip install olaverse[tts]`):
+
+```python
+from olaverse import MISTTTS
+
+MISTTTS("mist-tts-mini-1.0").speak("Ẹ káàárọ̀, ṣé dáadáa ni?", voice="yetunde").save("hello.wav")
+```
+
 Or run the bigger models without a GPU, through the hosted API:
 
 ```python
@@ -76,6 +85,7 @@ client.extract(sms_text, template={"amount": "number", "date": "date"})
 | `pip install olaverse[lid]` | `LIDLite25`, `LIDLite608` |
 | `pip install olaverse[retrieval]` | `Reranker`, `Embedder` |
 | `pip install olaverse[vision]` | The Prism image models |
+| `pip install olaverse[tts]` | `MISTTTS`, text to speech (Python 3.10+) |
 | `pip install olaverse[data]` | `load_dataset` |
 | `pip install olaverse[hosted]` | MIST through Featherless or your own server |
 

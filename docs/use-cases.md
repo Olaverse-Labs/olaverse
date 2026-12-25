@@ -18,7 +18,7 @@ text = normalizer.normalize("Dr. Ade lo si oja lana")    # → 'Dọ́kítà Ade
 diacritizer.restore(text)                                 # → 'Dọ́kítà Adé lo sí ọjà lana'
 ```
 
-For better accuracy, use `diactag-2.0` or `diacnet-2.0` (see [Diacritics](diacritics.md)). See also [Speech](speech.md).
+For better accuracy, use `diactag-2.0` or `diacnet-2.0` (see [Diacritics](diacritics.md)). To turn the result into audio, see [Text to speech](speech.md).
 
 ---
 

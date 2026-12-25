@@ -39,6 +39,7 @@ TASKS = (
     "tokenizer",
     "chat",
     "vision",
+    "text-to-speech",
 )
 
 
@@ -191,6 +192,10 @@ _add("prism-upscaler-4x", "vision", "prism", extra="vision", description="4x ima
 _add("prism-upscaler-max", "vision", "prism", extra="vision", description="Upscale to any size (LIIF)")
 _add("prism-denoiser", "vision", "prism", extra="vision", description="Removes noise, blur and JPEG artefacts (U-Net)")
 _add("prism-steganography", "vision", "prism", extra="vision", description="Hides an 8-character message in an image")
+
+# ─── Speech ──────────────────────────────────────────────────────────────────
+_add("mist-tts-mini-1.0", "text-to-speech", "mist-tts", repo="olaverse/MIST-TTS-Mini-1.0", extra="tts",
+     description="89M text to speech, 10 languages, 55 voices, runs on a CPU")
 
 
 # ─── Lookup ──────────────────────────────────────────────────────────────────

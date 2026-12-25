@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from olaverse._lazy import attach as _attach
 
-__version__ = "0.4.2"
+__version__ = "0.4.3"
 
 _EXPORTS = {
     # NLP — diacritization
@@ -49,7 +49,8 @@ _EXPORTS = {
     "QG_LANGUAGES": ".llm",
     "PurpleMIST": ".llm",
     "MISTExtract": ".llm",
-    # Speech (Experimental)
+    # Speech
+    "MISTTTS": ".speech",
     "TTSPipeline": ".speech",
     "BaseAcousticModel": ".speech",
     "BaseVocoder": ".speech",
@@ -86,7 +87,7 @@ if TYPE_CHECKING:  # pragma: no cover — for IDEs and type checkers only
     from olaverse.llm import (
         MIST, MISTTitleGenerator, MISTQuestionGenerator, QG_LANGUAGES, PurpleMIST, MISTExtract,
     )
-    from olaverse.speech import TTSPipeline, BaseAcousticModel, BaseVocoder, ExperimentalWarning
+    from olaverse.speech import MISTTTS, TTSPipeline, BaseAcousticModel, BaseVocoder, ExperimentalWarning
     from olaverse.vision import PrismUpscaler, PrismDenoiser, PrismSteganography
     from olaverse.data import load_dataset, list_datasets, dataset_info
     from olaverse.registry import list_models, model_info

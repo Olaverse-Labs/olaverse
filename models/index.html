@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -908,7 +908,7 @@
   <span class="md-ellipsis">
     
   
-    Speech (experimental)
+    Text to speech
   
 
     
@@ -1176,6 +1176,17 @@
     <span class="md-ellipsis">
       
         Vision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-to-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text to speech
       
     </span>
   </a>
@@ -1580,6 +1591,17 @@
     <span class="md-ellipsis">
       
         Vision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-to-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text to speech
       
     </span>
   </a>
@@ -2107,6 +2129,28 @@
 <td style="text-align: center;">yes</td>
 <td style="text-align: center;">—</td>
 <td><code>olaverse[vision]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="text-to-speech">Text to speech<a class="headerlink" href="#text-to-speech" title="Permanent link">&para;</a></h3>
+<p>Guide: <a href="../speech/">Text to speech</a></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What it is</th>
+<th style="text-align: center;">Runs locally</th>
+<th style="text-align: center;">Hosted API</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/olaverse/MIST-TTS-Mini-1.0"><code>mist-tts-mini-1.0</code></a></td>
+<td>89M text to speech, 10 languages, 55 voices, runs on a CPU</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">—</td>
+<td><code>olaverse[tts]</code></td>
 </tr>
 </tbody>
 </table>

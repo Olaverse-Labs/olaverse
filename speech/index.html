@@ -23,11 +23,11 @@
       
       
       <link rel="icon" href="../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Speech (experimental) - Olaverse</title>
+        <title>Text to speech - Olaverse</title>
       
     
     
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -102,7 +102,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#speech-experimental" class="md-skip">
+        <a href="#text-to-speech" class="md-skip">
           Skip to content
         </a>
       
@@ -139,7 +139,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Speech (experimental)
+              Text to speech
             
           </span>
         </div>
@@ -922,7 +922,7 @@
   <span class="md-ellipsis">
     
   
-    Speech (experimental)
+    Text to speech
   
 
     
@@ -940,7 +940,7 @@
   <span class="md-ellipsis">
     
   
-    Speech (experimental)
+    Text to speech
   
 
     
@@ -966,6 +966,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#languages-and-voices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Languages and voices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-text-web-apps-and-repeatable-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long text, web apps and repeatable output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-the-best-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the best results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-your-own-models-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring your own models (experimental)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bring your own models (experimental)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#the-text-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -975,8 +1031,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#adding-your-own-models" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -984,6 +1040,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1350,6 +1411,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#languages-and-voices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Languages and voices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-text-web-apps-and-repeatable-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long text, web apps and repeatable output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-the-best-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the best results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-your-own-models-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring your own models (experimental)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bring your own models (experimental)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#the-text-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1359,8 +1476,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#adding-your-own-models" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1368,6 +1485,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1391,70 +1513,157 @@
   
 
 
-<h1 id="speech-experimental">Speech (experimental)<a class="headerlink" href="#speech-experimental" title="Permanent link">&para;</a></h1>
-<p><code>olaverse.speech</code> has a text-to-speech pipeline, but no trained voice yet. The text steps work today; turning text into audio needs an acoustic model and vocoder of your own.</p>
+<h1 id="text-to-speech">Text to speech<a class="headerlink" href="#text-to-speech" title="Permanent link">&para;</a></h1>
+<p><code>MISTTTS</code> turns text into speech with <a href="https://huggingface.co/olaverse/MIST-TTS-Mini-1.0">MIST-TTS-Mini-1.0</a>. It speaks ten languages in 55 built-in voices, and it is small enough to run without a GPU.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>olaverse<span class="o">[</span>tts<span class="o">]</span><span class="w">     </span><span class="c1"># Python 3.10 or newer</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">MISTTTS</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">tts</span> <span class="o">=</span> <span class="n">MISTTTS</span><span class="p">(</span><span class="s2">"mist-tts-mini-1.0"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">speech</span> <span class="o">=</span> <span class="n">tts</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="s2">"Ẹ káàárọ̀, ṣé dáadáa ni?"</span><span class="p">,</span> <span class="n">voice</span><span class="o">=</span><span class="s2">"yetunde"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">speech</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"hello.wav"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The model (0.4 GB) downloads the first time you use it. In a notebook, <code>speech</code> on its own line shows a player.</p>
+<hr />
+<h2 id="languages-and-voices">Languages and voices<a class="headerlink" href="#languages-and-voices" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Step</th>
-<th>Status</th>
+<th>Code</th>
+<th>Language</th>
+<th>Voices</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. Normalize the text (<code>TTSNormalizer</code>)</td>
-<td>Works</td>
+<td><code>yor</code></td>
+<td>Yorùbá</td>
+<td><code>yetunde</code>, <code>folake</code>, <code>kunle</code>, <code>femi</code>, <code>tunde</code>, <code>segun</code></td>
 </tr>
 <tr>
-<td>2. Restore tone marks (<code>Diacritizer</code>)</td>
-<td>Works</td>
+<td><code>hau</code></td>
+<td>Hausa</td>
+<td><code>zainab</code>, <code>hadiza</code>, <code>sani</code>, <code>musa</code>, <code>ibrahim</code></td>
 </tr>
 <tr>
-<td>3. Text to spectrogram (acoustic model)</td>
-<td>Bring your own</td>
+<td><code>ibo</code></td>
+<td>Igbo</td>
+<td><code>adaeze</code>, <code>kelechi</code>, <code>emeka</code>, <code>chidi</code>, <code>obinna</code>, <code>ikenna</code></td>
 </tr>
 <tr>
-<td>4. Spectrogram to audio (vocoder)</td>
-<td>Bring your own</td>
+<td><code>pcm</code></td>
+<td>Nigerian Pidgin</td>
+<td><code>blessing</code>, <code>ese</code>, <code>efe</code>, <code>tega</code>, <code>ovie</code>, <code>timi</code></td>
+</tr>
+<tr>
+<td><code>ewe</code></td>
+<td>Ewe</td>
+<td><code>abla</code>, <code>esinam</code>, <code>selom</code>, <code>kodzo</code></td>
+</tr>
+<tr>
+<td><code>aka</code></td>
+<td>Akan (Twi)</td>
+<td><code>akosua</code>, <code>abena</code>, <code>kwabena</code>, <code>kofi</code></td>
+</tr>
+<tr>
+<td><code>swa</code></td>
+<td>Swahili</td>
+<td><code>amina</code>, <code>neema</code>, <code>rehema</code>, <code>zuri</code>, <code>juma</code>, <code>baraka</code></td>
+</tr>
+<tr>
+<td><code>lug</code></td>
+<td>Luganda</td>
+<td><code>namutebi</code>, <code>nakato</code>, <code>nambi</code>, <code>mukasa</code>, <code>kato</code>, <code>wasswa</code></td>
+</tr>
+<tr>
+<td><code>kin</code></td>
+<td>Kinyarwanda</td>
+<td><code>uwase</code>, <code>keza</code>, <code>nshuti</code>, <code>mugisha</code>, <code>shema</code>, <code>ganza</code></td>
+</tr>
+<tr>
+<td><code>eng</code></td>
+<td>English</td>
+<td><code>grace</code>, <code>emily</code>, <code>morgan</code>, <code>daniel</code>, <code>james</code>, <code>henry</code></td>
 </tr>
 </tbody>
 </table>
-<p>Restoring tone marks is the hardest front-end step of Yorùbá text-to-speech, and that step is done.</p>
+<p>Give a voice, a language, or both:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tts</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="s2">"Ina kwana, yaya aiki?"</span><span class="p">,</span> <span class="n">voice</span><span class="o">=</span><span class="s2">"zainab"</span><span class="p">)</span>       <span class="c1"># the voice's own language</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">tts</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="s2">"Ina kwana, yaya aiki?"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"hausa"</span><span class="p">)</span>     <span class="c1"># that language's first voice</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">tts</span><span class="o">.</span><span class="n">voices</span><span class="p">(</span><span class="s2">"swahili"</span><span class="p">)</span>                                    <span class="c1"># names to choose from</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">tts</span><span class="o">.</span><span class="n">voice_info</span><span class="p">(</span><span class="s2">"juma"</span><span class="p">)</span>                                   <span class="c1"># its language and pitch</span>
+</span></code></pre></div>
+<p><code>tts.languages</code> lists what the model speaks. Languages can be written as <code>"yor"</code>, <code>"yo"</code> or <code>"Yoruba"</code>. <a href="https://www.olaverselab.com/models/mist-tts">Hear every voice</a>.</p>
 <hr />
-<h2 id="the-text-steps">The text steps<a class="headerlink" href="#the-text-steps" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTSPipeline</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">TTSPipeline</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">)</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="s2">"Mr. Ade lo si oja lana"</span><span class="p">)</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">result</span><span class="p">[</span><span class="s2">"normalized_text"</span><span class="p">]</span>    <span class="c1"># → 'Míṣìtà Ade lo si oja lana'</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">result</span><span class="p">[</span><span class="s2">"diacritized_text"</span><span class="p">]</span>   <span class="c1"># → 'Míṣìtà Adé lo sí ọjà lana'</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">result</span><span class="p">[</span><span class="s2">"audio"</span><span class="p">]</span>              <span class="c1"># → None</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">result</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>             <span class="c1"># → 'Acoustic model or Vocoder not provided.'</span>
+<h2 id="choosing-a-model">Choosing a model<a class="headerlink" href="#choosing-a-model" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">olaverse</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">olaverse</span><span class="o">.</span><span class="n">list_models</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="s2">"text-to-speech"</span><span class="p">)</span>     <span class="c1"># what this version knows</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">tts</span> <span class="o">=</span> <span class="n">MISTTTS</span><span class="p">(</span><span class="s2">"mist-tts-mini-1.0"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Languages and voices are read from the model you name, so moving to a later model means changing its name and nothing else. Name the model in your code: the default may change in a later release.</p>
+<p>A Hugging Face repository (<code>MISTTTS("owner/name")</code>) or a folder on your computer also works, if it has the same files as MIST-TTS-Mini-1.0.</p>
+<hr />
+<h2 id="long-text-web-apps-and-repeatable-output">Long text, web apps and repeatable output<a class="headerlink" href="#long-text-web-apps-and-repeatable-output" title="Permanent link">&para;</a></h2>
+<p><code>speak</code> accepts text of any length and splits it into sentences. To start playing before the whole text is done, use <code>stream</code>, which yields one piece of speech per sentence:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">for</span> <span class="n">piece</span> <span class="ow">in</span> <span class="n">tts</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">voice</span><span class="o">=</span><span class="s2">"amina"</span><span class="p">):</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">play</span><span class="p">(</span><span class="n">piece</span><span class="o">.</span><span class="n">audio</span><span class="p">,</span> <span class="n">piece</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>speech.to_wav()</code> gives the bytes of a WAV file, for a web response. <code>speech.audio</code> is a numpy array at <code>speech.sample_rate</code> (24,000).</p>
+<p>Pass <code>seed=</code> to get the same audio every time, and <code>temperature=</code> (default 0.3) for livelier, less exact speech.</p>
+<hr />
+<h2 id="getting-the-best-results">Getting the best results<a class="headerlink" href="#getting-the-best-results" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>Yorùbá:</strong> write the tone marks. If your text has none, restore them first (<code>pip install olaverse[deeplearning]</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse.nlp</span><span class="w"> </span><span class="kn">import</span> <span class="n">Diacritizer</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">text</span> <span class="o">=</span> <span class="n">Diacritizer</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"diacnet-2.0"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"yor"</span><span class="p">)</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="s2">"E kaaro, se daadaa ni?"</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">tts</span><span class="o">.</span><span class="n">speak</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">voice</span><span class="o">=</span><span class="s2">"yetunde"</span><span class="p">)</span>
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Igbo:</strong> write without tone marks, as in everyday spelling.</p>
+</li>
+<li><strong>Numbers, dates and symbols:</strong> write them as words. <a href="../text-tools/"><code>TTSNormalizer</code></a> helps for Yorùbá, Igbo and Pidgin.</li>
+<li><strong>Your own voice (experimental):</strong> <code>voice="clip.wav"</code> with a <code>language=</code> uses 5 to 10 seconds of a recording. It follows a speaker loosely. Only use a clip with that person's permission.</li>
+</ul>
+<hr />
+<h2 id="bring-your-own-models-experimental">Bring your own models (experimental)<a class="headerlink" href="#bring-your-own-models-experimental" title="Permanent link">&para;</a></h2>
+<p><code>TTSPipeline</code> normalizes text and restores tone marks, then hands it to an acoustic model and vocoder of your own.</p>
+<h3 id="the-text-steps">The text steps<a class="headerlink" href="#the-text-steps" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTSPipeline</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">TTSPipeline</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="s2">"Mr. Ade lo si oja lana"</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">result</span><span class="p">[</span><span class="s2">"normalized_text"</span><span class="p">]</span>    <span class="c1"># → 'Míṣìtà Ade lo si oja lana'</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">result</span><span class="p">[</span><span class="s2">"diacritized_text"</span><span class="p">]</span>   <span class="c1"># → 'Míṣìtà Adé lo sí ọjà lana'</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">result</span><span class="p">[</span><span class="s2">"audio"</span><span class="p">]</span>              <span class="c1"># → None</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">result</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>             <span class="c1"># → 'Acoustic model or Vocoder not provided.'</span>
 </span></code></pre></div>
 <p>Or use the two steps yourself; see <a href="../text-tools/">Text tools</a> and <a href="../diacritics/">Diacritics</a>.</p>
-<hr />
-<h2 id="adding-your-own-models">Adding your own models<a class="headerlink" href="#adding-your-own-models" title="Permanent link">&para;</a></h2>
+<h3 id="adding-your-own-models">Adding your own models<a class="headerlink" href="#adding-your-own-models" title="Permanent link">&para;</a></h3>
 <p>Subclass the two base classes and pass them in:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTSPipeline</span><span class="p">,</span> <span class="n">BaseAcousticModel</span><span class="p">,</span> <span class="n">BaseVocoder</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyAcousticModel</span><span class="p">(</span><span class="n">BaseAcousticModel</span><span class="p">):</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span> <span class="o">...</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span> <span class="o">...</span>          <span class="c1"># returns a mel spectrogram</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyVocoder</span><span class="p">(</span><span class="n">BaseVocoder</span><span class="p">):</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span> <span class="o">...</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mel</span><span class="p">):</span> <span class="o">...</span>          <span class="c1"># returns an audio waveform</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">TTSPipeline</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">,</span> <span class="n">acoustic_model</span><span class="o">=</span><span class="n">MyAcousticModel</span><span class="p">(),</span> <span class="n">vocoder</span><span class="o">=</span><span class="n">MyVocoder</span><span class="p">())</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="s2">"Ẹ káàárọ̀"</span><span class="p">)</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">result</span><span class="p">[</span><span class="s2">"audio"</span><span class="p">]</span>                           <span class="c1"># the waveform</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TTSPipeline</span><span class="p">,</span> <span class="n">BaseAcousticModel</span><span class="p">,</span> <span class="n">BaseVocoder</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyAcousticModel</span><span class="p">(</span><span class="n">BaseAcousticModel</span><span class="p">):</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span> <span class="o">...</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span> <span class="o">...</span>          <span class="c1"># returns a mel spectrogram</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyVocoder</span><span class="p">(</span><span class="n">BaseVocoder</span><span class="p">):</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span> <span class="o">...</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mel</span><span class="p">):</span> <span class="o">...</span>          <span class="c1"># returns an audio waveform</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">TTSPipeline</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"yo"</span><span class="p">,</span> <span class="n">acoustic_model</span><span class="o">=</span><span class="n">MyAcousticModel</span><span class="p">(),</span> <span class="n">vocoder</span><span class="o">=</span><span class="n">MyVocoder</span><span class="p">())</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="s2">"Ẹ káàárọ̀"</span><span class="p">)</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">result</span><span class="p">[</span><span class="s2">"audio"</span><span class="p">]</span>                           <span class="c1"># the waveform</span>
 </span></code></pre></div>
 <p><code>olaverse.utils.save_audio(waveform, sample_rate, path)</code> writes it to a <code>.wav</code> file (needs scipy).</p>
-<p>The speech classes emit an <code>ExperimentalWarning</code>. To silence it:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExperimentalWarning</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">ExperimentalWarning</span><span class="p">)</span>
+<p>These classes emit an <code>ExperimentalWarning</code>. To silence it:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExperimentalWarning</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">ExperimentalWarning</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <p>Full parameter lists: <a href="../reference/#speech">API reference → Speech</a>.</p>

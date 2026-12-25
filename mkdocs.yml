@@ -146,7 +146,7 @@ nav:
       - Text tools: text-tools.md
       - Chat models: chat-models.md
       - Vision: vision.md
-      - Speech (experimental): speech.md
+      - Text to speech: speech.md
       - Datasets: datasets.md
   - Hosted API: hosted-api.md
   - All models: models.md

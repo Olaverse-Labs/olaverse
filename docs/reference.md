@@ -130,7 +130,11 @@ Guide: [Vision](vision.md)
 
 ## Speech
 
-Guide: [Speech](speech.md)
+Guide: [Text to speech](speech.md)
+
+::: olaverse.speech.MISTTTS
+
+::: olaverse.speech.Speech
 
 ::: olaverse.speech.TTSPipeline
 

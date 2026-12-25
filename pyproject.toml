@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "olaverse"
-version = "0.4.2"
+version = "0.4.3"
 description = "Advanced ML infrastructure and interface to load and run all Olaverse models"
 readme = "README.md"
 license = "Apache-2.0"
@@ -64,6 +64,13 @@ retrieval = [
 ]
 data = [
     "datasets",
+]
+tts = [
+    # MIST-TTS uses internals of this exact pocket-tts release, which needs Python 3.10+
+    # and does not work with tokenizers 1.x.
+    "pocket-tts==4.0.1; python_version >= '3.10'",
+    "tokenizers==0.23.2; python_version >= '3.10'",
+    "soundfile; python_version >= '3.10'",
 ]
 vision = [
     "torch",

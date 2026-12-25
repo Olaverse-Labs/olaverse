@@ -7,14 +7,15 @@ from olaverse.speech.base import BaseAcousticModel, BaseVocoder, ExperimentalWar
 
 class TTSPipeline:
     """
-    End-to-end Text-to-Speech pipeline architecture.
+    Text-to-speech pipeline for your own acoustic model and vocoder.
+
+    For ready-made speech use :class:`olaverse.MISTTTS`.
 
     Orchestrates: Text Normalisation → Tone Restoration → Acoustic Model → Vocoder.
 
-    .. warning:: **Experimental — no trained acoustic model or vocoder available yet.**
+    .. warning:: **Experimental — bring your own acoustic model and vocoder.**
         Steps 1 (normalisation) and 2 (diacritisation) are fully functional.
         Steps 3 and 4 require you to inject your own acoustic model and vocoder.
-        End-to-end audio synthesis from olaverse is on the roadmap.
 
         To silence this warning:
             import warnings
@@ -31,9 +32,8 @@ class TTSPipeline:
         warnings.warn(
             "TTSPipeline is part of the experimental olaverse.speech module. "
             "The normalisation and diacritisation steps are production-ready, but "
-            "olaverse does not yet ship a trained acoustic model or vocoder. "
-            "End-to-end audio synthesis requires injecting your own models. "
-            "This feature is on the roadmap.",
+            "it needs an acoustic model and vocoder of your own to make audio. "
+            "For ready-made speech use olaverse.MISTTTS.",
             ExperimentalWarning,
             stacklevel=2,
         )

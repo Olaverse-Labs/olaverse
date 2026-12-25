@@ -28,9 +28,8 @@ class BaseAcousticModel(ABC):
         super().__init_subclass__(**kwargs)
         warnings.warn(
             f"{cls.__name__} inherits from BaseAcousticModel which is part of the "
-            "experimental olaverse.speech module. No trained acoustic model is currently "
-            "available from olaverse — you will need to supply your own weights. "
-            "This feature is on the roadmap.",
+            "experimental olaverse.speech module. You supply the trained "
+            "weights. For ready-made speech use olaverse.MISTTTS.",
             ExperimentalWarning,
             stacklevel=2,
         )
@@ -67,9 +66,8 @@ class BaseVocoder(ABC):
         super().__init_subclass__(**kwargs)
         warnings.warn(
             f"{cls.__name__} inherits from BaseVocoder which is part of the "
-            "experimental olaverse.speech module. No trained vocoder is currently "
-            "available from olaverse — you will need to supply your own weights. "
-            "This feature is on the roadmap.",
+            "experimental olaverse.speech module. You supply the trained "
+            "weights. For ready-made speech use olaverse.MISTTTS.",
             ExperimentalWarning,
             stacklevel=2,
         )

@@ -6,6 +6,10 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
+**0.4.3**
+
+- `MISTTTS`: text to speech in ten languages with MIST-TTS-Mini-1.0
+
 **0.4.2**
 
 - The hosted API client, `olaverse.Client`
@@ -46,7 +50,6 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 - A command-line tool, for example `olaverse diacritize "se eranko naa"`
 - More African languages for language identification and diacritics
-- Progress towards trained voices for the [speech pipeline](speech.md)
 - Deployment guides: Docker images and cloud and edge recipes
 
 ---

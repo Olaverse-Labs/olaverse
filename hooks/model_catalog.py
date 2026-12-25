@@ -30,6 +30,7 @@ _SECTIONS = [
     ("tokenizer", "Tokenizers", "tokenizers.md"),
     ("chat", "Chat models", "chat-models.md"),
     ("vision", "Vision", "vision.md"),
+    ("text-to-speech", "Text to speech", "speech.md"),
 ]
 
 

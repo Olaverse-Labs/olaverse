@@ -4,7 +4,22 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## Unreleased
+## v0.4.3 — *Current*
+
+**Released**: 2026-12-25
+
+### Text to speech
+
+`MISTTTS` runs [MIST-TTS-Mini-1.0](https://huggingface.co/olaverse/MIST-TTS-Mini-1.0): ten languages, 55 voices, no GPU needed.
+
+```python
+from olaverse import MISTTTS
+
+tts = MISTTTS("mist-tts-mini-1.0")
+tts.speak("Ẹ káàárọ̀, ṣé dáadáa ni?", voice="yetunde").save("hello.wav")
+```
+
+Install it with `pip install olaverse[tts]` (Python 3.10 or newer). See [Text to speech](speech.md). Languages and voices come from the model you name, so later models work the same way. `TTSPipeline` stays for people who bring their own acoustic model and vocoder.
 
 ### Packaging
 
@@ -12,7 +27,7 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## v0.4.2 — *Current*
+## v0.4.2
 
 **Released**: 2026-11-29
 

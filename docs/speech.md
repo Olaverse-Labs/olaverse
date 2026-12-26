@@ -88,7 +88,15 @@ Pass `seed=` to get the same audio every time, and `temperature=` (default 0.3) 
     ```
 
 - **Igbo:** write without tone marks, as in everyday spelling.
-- **Numbers, dates and symbols:** write them as words. [`TTSNormalizer`](text-tools.md) helps for Yorùbá, Igbo and Pidgin.
+- **Numbers, dates and symbols** are written out as words for you, in the language you chose: `Meet at 14:30 on 12/09/2026, it costs $3.50` is spoken as "Meet at fourteen thirty on the twelfth of September twenty twenty-six, it costs three dollars fifty".
+
+    | | English, Pidgin | Swahili, Hausa, Igbo | Yorùbá | Twi, Ewe, Luganda, Kinyarwanda |
+    |---|---|---|---|---|
+    | Numbers | Yes | Yes | Digit by digit | Write them as words |
+    | Money, %, units | Yes | Common ones | ₦ and $ | Write them as words |
+    | Dates and times | Yes | Dates in Swahili and Hausa | Digit by digit | Write them as words |
+
+    Dates are read day first (`12/09/2026` is 12 September). Codes such as `AB-4471-Z` and phone numbers are read one character at a time. Where digits can't be read, you get a warning. If you want something said another way, write it in words.
 
 ---
 

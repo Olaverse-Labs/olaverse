@@ -9,6 +9,7 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 **0.4.5**
 
 - `MISTTTS`: a short silence before the first word, so it is never cut off
+- `MISTTTS`: numbers, dates, money and units read as words
 
 **0.4.4**
 

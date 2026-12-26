@@ -12,6 +12,9 @@ All notable changes to the Olaverse SDK are documented here.
 
 - Speech starts with 0.15 seconds of silence, so players and headphones no longer cut off the first word.
 - Each result is 0.15 seconds longer than before. With `stream`, only the first piece is.
+- Numbers, dates, times, money, percentages, units and codes are now written out as words before they are spoken, in English, Nigerian Pidgin, Swahili, Hausa and Igbo. Yorùbá reads digits one by one. Before, digits were often misread.
+- In other languages, text with digits gives a warning: write the numbers as words.
+- `olaverse[tts]` now also installs `num2words`.
 - Expression tags in the text, such as `<happy>` or `<laugh>`, are supported for models that have them. MIST-TTS-Mini-1.0 has none, so a tag is left out of the speech and you get a warning.
 
 ---

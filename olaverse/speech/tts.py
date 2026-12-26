@@ -246,6 +246,21 @@ class MISTTTS:
                 return {}
         return self._tags
 
+    def _numbers(self, text: str, code: str) -> str:
+        """The text with its numbers written out: the models were trained on words and misread digits."""
+        if not re.search(r"\d", text):
+            return text
+        from olaverse.speech.numbers import SPOKEN_LANGUAGES, spoken
+        if code in SPOKEN_LANGUAGES:
+            try:
+                return spoken(text, code)
+            except ImportError:
+                hint = "install num2words to have them read: pip install 'olaverse[tts]'"
+        else:
+            hint = f"numbers are not read in {self.languages.get(code, code)} yet; write them as words"
+        warnings.warn(f"The text has digits, which the voice may read wrongly: {hint}", stacklevel=4)
+        return text
+
     def _parts(self, text: str) -> List[str]:
         """The text in the pieces the model speaks one at a time."""
         found = set(re.findall(r"<([a-z]+)>", text)) & _TAGS
@@ -360,10 +375,12 @@ class MISTTTS:
         """Like :meth:`speak`, but yields one :class:`Speech` per sentence as soon as it is ready."""
         if temperature < 0:
             raise ValueError("temperature must be 0 or more")
-        parts = self._parts(text)
-        if not parts:
+        if not re.search(r"\w", text):
             raise ValueError("There is no text to speak")
         code, name = self._resolve(language, voice)
+        parts = self._parts(self._numbers(text, code))
+        if not parts:
+            raise ValueError("There is no text to speak")
         return self._stream(parts, code, name, temperature, seed)
 
     def _stream(self, parts, code, name, temperature, seed):

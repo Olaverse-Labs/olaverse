@@ -119,8 +119,8 @@ def test_a_missing_tag_file_is_not_an_error(tts, monkeypatch, error, remembered)
 
 
 def test_other_angle_brackets_are_left_alone(tts, recwarn):
-    tts.speak("If x < 5 then <b> is bold.", voice="yetunde")
-    assert tts.said[-1][0] == "If x < 5 then <b> is bold." and not recwarn.list
+    tts.speak("If x < y then <b> is bold.", voice="yetunde")
+    assert tts.said[-1][0] == "If x < y then <b> is bold." and not recwarn.list
 
 
 def test_silence_from_the_model_is_not_an_error(tts):

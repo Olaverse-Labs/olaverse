@@ -6,7 +6,7 @@ All notable changes to the Olaverse SDK are documented here.
 
 ## v0.4.5 — *Current*
 
-**Released**: not yet
+**Released**: 2026-12-26
 
 ### Text to speech
 

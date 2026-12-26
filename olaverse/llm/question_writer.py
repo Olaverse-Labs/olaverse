@@ -212,7 +212,7 @@ class MISTQuestionWriter:
 
     >>> writer = MISTQuestionWriter("mist-qg-instruct-1.0")
     >>> items = writer.exam(chapter, subject="Biology", n=5)
-    >>> items[0]["question"], items[0]["options"], items[0]["answer"]
+    >>> [item["question"] for item in items]
     >>> writer.quiz({"title": "Rivers", "key_learning_points": [...]}, items={"mcq": 4, "match": 1})
     >>> writer.coach(draft, language="Swedish", age="11-12")["questions"]
 

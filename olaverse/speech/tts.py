@@ -16,6 +16,7 @@ import json
 import os
 import re
 import unicodedata
+import warnings
 import wave
 from dataclasses import dataclass
 from functools import partial
@@ -45,7 +46,12 @@ _ALIASES = {
 # step. The Mini (6 layers) has it built in.
 _LARGE_LAYERS, _LARGE_GUIDANCE = 24, 2.0
 _GAP_SECONDS = 0.15     # silence between two sentences
+_LEAD_SECONDS = 0.15    # silence before the first word, which some players and headphones would cut off
 _MAX_SECONDS = 30       # the model was trained on clips of up to 30 seconds
+
+
+# Expression tags a model may understand. Which ones it does is in its own expressions.json.
+_TAGS = {"happy", "sad", "angry", "afraid", "excited", "surprised", "whisper", "laugh", "sigh", "cough"}
 
 
 def _plain(text: str) -> str:
@@ -82,6 +88,30 @@ def _sentences(text: str, limit: int = 180) -> List[str]:
             out[-1] += " " + s
         elif s:
             out.append(s)
+    return out
+
+
+def _tagged_parts(text: str, emotions: List[str], sounds: List[str]) -> List[str]:
+    """
+    The text cut the way tagged models learned it: an emotion directly before each sentence
+    it covers, and a sound on its own. An emotion lasts until the next emotion.
+    """
+    out: List[str] = []
+    mood = ""
+    for i, piece in enumerate(re.split(r"<([a-z]+)>", text)):
+        if i % 2 == 0:
+            sentences = _sentences(piece)
+            if mood:
+                sentences = [x for s in sentences for x in re.split(r"(?<=[.!?])\s+", s)]
+            out += [mood + s for s in sentences if re.search(r"\w", s)]
+        elif piece in sounds:
+            out.append(f"<{piece}>")
+        elif piece in emotions:
+            mood = f"<{piece}> "
+        elif out:
+            out[-1] += f" <{piece}>"        # not a tag of this model: leave it in the text
+        else:
+            out.append(f"<{piece}>")
     return out
 
 
@@ -169,6 +199,7 @@ class MISTTTS:
         self._tts = None
         self._latents: Dict[str, Any] = {}
         self._catalog: Optional[Dict[str, Dict[str, str]]] = None
+        self._tags: Optional[Dict[str, List[str]]] = None
 
     # ─── Voices ──────────────────────────────────────────────────────────────
 
@@ -201,6 +232,33 @@ class MISTTTS:
         if info is None:
             raise ValueError(f"No voice called {voice!r}. See voices() for the names.")
         return dict(info)
+
+    def _expressions(self) -> Dict[str, List[str]]:
+        """The model's expression tags, from its optional ``expressions.json``; empty when it has none."""
+        if self._tags is None:
+            from olaverse.hub import ModelDownloadError, ModelNotFoundError
+            try:
+                with open(self._file("expressions.json"), encoding="utf-8") as f:
+                    self._tags = json.load(f)
+            except (FileNotFoundError, ModelNotFoundError):
+                self._tags = {}
+            except ModelDownloadError:      # offline: look again next time
+                return {}
+        return self._tags
+
+    def _parts(self, text: str) -> List[str]:
+        """The text in the pieces the model speaks one at a time."""
+        found = set(re.findall(r"<([a-z]+)>", text)) & _TAGS
+        if not found:
+            return _sentences(text)
+        tags = self._expressions()
+        emotions, sounds = tags.get("emotions", []), tags.get("sounds", [])
+        unknown = found - set(emotions) - set(sounds)
+        if unknown:
+            warnings.warn(f"{self.model} has no expression tag {', '.join(f'<{x}>' for x in sorted(unknown))}; "
+                          "left out of the speech", stacklevel=4)
+            text = re.sub(rf"<({'|'.join(unknown)})>", " ", text)
+        return _tagged_parts(text, emotions, sounds)
 
     # ─── Model ───────────────────────────────────────────────────────────────
 
@@ -302,22 +360,39 @@ class MISTTTS:
         """Like :meth:`speak`, but yields one :class:`Speech` per sentence as soon as it is ready."""
         if temperature < 0:
             raise ValueError("temperature must be 0 or more")
-        parts = _sentences(text)
+        parts = self._parts(text)
         if not parts:
             raise ValueError("There is no text to speak")
         code, name = self._resolve(language, voice)
         return self._stream(parts, code, name, temperature, seed)
 
     def _stream(self, parts, code, name, temperature, seed):
+        import numpy as np
         self.load()
         if seed is not None:
             import torch
             torch.manual_seed(seed)
         builtin = name in self._latents
         latents = self._latents[name] if builtin else self._clip_latents(name)
+        rate, sounds = self._tts.sample_rate, (self._tags or {}).get("sounds", [])
+        lead = np.zeros(int(_LEAD_SECONDS * rate), np.float32)
         for s in parts:
-            yield Speech(self._generate(s, code, latents, temperature), self._tts.sample_rate, s, code,
-                         name if builtin else None)
+            audio = (self._sound if s[1:-1] in sounds else self._generate)(s, code, latents, temperature)
+            if not len(audio):
+                continue
+            yield Speech(np.concatenate([lead, audio]), rate, s, code, name if builtin else None)
+            lead = lead[:0]
+
+    def _sound(self, tag: str, lang: str, voice: Any, temperature: float) -> Any:
+        """A laugh, sigh or cough. Some tries come out empty, faint or endless, so it tries a few times."""
+        import numpy as np
+        rate = self._tts.sample_rate
+        for _ in range(4):
+            audio = self._generate(tag, lang, voice, max(temperature, 0.3))
+            peak = float(np.abs(audio).max()) if len(audio) else 0.0
+            if 0.5 * rate < len(audio) < 4 * rate and peak > 0.05:
+                return audio * min(4.0, 0.35 / peak)
+        return np.zeros(0, np.float32)
 
     def speak(self, text: str, *, language: Optional[str] = None, voice: Optional[str] = None,
               temperature: float = 0.3, seed: Optional[int] = None) -> Speech:
@@ -337,6 +412,10 @@ class MISTTTS:
         """
         import numpy as np
         parts = list(self.stream(text, language=language, voice=voice, temperature=temperature, seed=seed))
+        if not parts:       # the model stayed silent
+            code, name = self._resolve(language, voice)
+            return Speech(np.zeros(0, np.float32), self._tts.sample_rate, text, code,
+                          name if name in self._latents else None)
         rate = parts[0].sample_rate
         gap = np.zeros(int(_GAP_SECONDS * rate), np.float32)
         audio = np.concatenate([x for p in parts for x in (p.audio, gap)][:-1])

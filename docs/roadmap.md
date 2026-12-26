@@ -6,6 +6,10 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
+**0.4.5**
+
+- `MISTTTS`: a short silence before the first word, so it is never cut off
+
 **0.4.4**
 
 - `MISTQuestionWriter`: exam items, lesson quizzes and story-coaching questions with MIST-QG-Instruct

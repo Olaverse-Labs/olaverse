@@ -72,7 +72,60 @@ def test_long_text_is_split_and_joined_with_a_gap(tts):
     text = " ".join(["This is a sentence that is long enough to stand on its own, so it is not joined to others."] * 3)
     pieces = list(tts.stream(text, voice="yetunde"))
     assert len(pieces) == 3
-    assert len(tts.speak(text, voice="yetunde").audio) == 3 * 2400 + 2 * 3600
+    assert len(tts.speak(text, voice="yetunde").audio) == 3600 + 3 * 2400 + 2 * 3600
+
+
+def test_speech_starts_with_a_short_silence_once(tts):
+    text = " ".join(["This is a sentence that is long enough to stand on its own, so it is not joined to others."] * 2)
+    first, second = tts.stream(text, voice="yetunde")
+    assert len(first.audio) == 3600 + 2400 and not first.audio[:3600].any() and first.audio[3600] == 0.5
+    assert len(second.audio) == 2400
+
+
+def test_tags_are_spoken_the_way_the_model_learned_them(tts, tmp_path):
+    (tmp_path / "expressions.json").write_text(json.dumps({"emotions": ["happy", "sad"], "sounds": ["laugh"]}))
+    made = []
+    tts._sound = lambda tag, *a: made.append(tag) or np.full(24000, 0.3, np.float32)
+    s = tts.speak("I waited. <sad> Nobody came. Not one. <laugh> <happy> But you did!", voice="yetunde")
+    assert [x[0] for x in tts.said] == ["I waited.", "<sad> Nobody came.", "<sad> Not one.", "<happy> But you did!"]
+    assert made == ["<laugh>"] and len(s.audio) == 3600 + 4 * 2400 + 24000 + 4 * 3600
+
+
+def test_a_sound_is_tried_again_until_it_can_be_heard(tts):
+    tts.load()
+    takes = [np.zeros(0, np.float32), np.full(24000, 0.01, np.float32), np.full(24000, 0.1, np.float32)]
+    tts._generate = lambda *a: takes.pop(0)
+    assert tts._sound("<laugh>", "yor", "yetunde", 0.3).max() == pytest.approx(0.35)
+    tts._generate = lambda *a: np.zeros(0, np.float32)
+    assert len(tts._sound("<laugh>", "yor", "yetunde", 0.3)) == 0
+
+
+def test_a_model_without_tags_leaves_them_out(tts):
+    with pytest.warns(UserWarning, match="<sad>"):
+        tts.speak("<sad> Nobody came.", voice="yetunde")
+    assert tts.said[-1][0] == "Nobody came."
+    with pytest.warns(UserWarning), pytest.raises(ValueError, match="no text"):
+        tts.speak("<laugh>", voice="yetunde")
+
+
+@pytest.mark.parametrize("error,remembered", [("ModelNotFoundError", True), ("ModelDownloadError", False)])
+def test_a_missing_tag_file_is_not_an_error(tts, monkeypatch, error, remembered):
+    from olaverse import hub
+
+    def fail(self, name):
+        raise getattr(hub, error)("no")
+    monkeypatch.setattr(MISTTTS, "_file", fail)
+    assert tts._expressions() == {} and (tts._tags == {}) is remembered
+
+
+def test_other_angle_brackets_are_left_alone(tts, recwarn):
+    tts.speak("If x < 5 then <b> is bold.", voice="yetunde")
+    assert tts.said[-1][0] == "If x < 5 then <b> is bold." and not recwarn.list
+
+
+def test_silence_from_the_model_is_not_an_error(tts):
+    tts._generate = lambda *a: np.zeros(0, np.float32)
+    assert tts.speak("Bawo", voice="yetunde").duration == 0
 
 
 def test_no_words_are_lost_when_splitting():

@@ -237,6 +237,18 @@ def test_mist_qg_1_5b_is_local_only():
         c.generate_questions("p", model="mist-qg-1.5b")
 
 
+def test_questions_to_order():
+    c, s = make(handler=lambda method, url, body: FakeResponse(200, {"items": []}))
+    assert c.write_exam("Plants make sugar.", "Biology", n=3, type="true_false") == {"items": []}
+    c.write_quiz({"title": "Rivers"}, items={"mcq": 2}, quiz="starter")
+    c.write_quiz({"title": "Rivers"})
+    c.coach_story("I ran home.", age="9-10", bank=True)
+    assert [k["json"] for k in s.calls] == [
+        {"source": "Plants make sugar.", "subject": "Biology", "n": 3, "type": "true_false"},
+        {"lesson": {"title": "Rivers"}, "items": {"mcq": 2}, "quiz": "starter"}, {"lesson": {"title": "Rivers"}},
+        {"draft": "I ran home.", "age": "9-10", "bank": True}]
+
+
 # ─── extraction ──────────────────────────────────────────────────────────────
 
 def test_extract_with_image_bytes_and_path(tmp_path):

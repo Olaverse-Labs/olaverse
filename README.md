@@ -27,7 +27,7 @@ pip install olaverse
 | Identify the language | Up to 608 languages, African-first. | [Language identification](https://Olaverse-Labs.github.io/olaverse/language-id/) |
 | Make decisions | Answers typed questions about a message, ticket or image, with calibrated probabilities (PurpleMIST). | [Decisions](https://Olaverse-Labs.github.io/olaverse/decisions/) |
 | Extract data | Turns a document, photo or SMS into JSON matching your template (MIST-Extract). | [Document extraction](https://Olaverse-Labs.github.io/olaverse/extraction/) |
-| Generate questions or titles | The questions a passage answers, in 324 languages; or a short chat title. | [Questions and titles](https://Olaverse-Labs.github.io/olaverse/generation/) |
+| Generate questions or titles | The questions a passage answers, in 324 languages; exam items, quizzes and story coaching to order; or a short chat title. | [Questions and titles](https://Olaverse-Labs.github.io/olaverse/generation/) |
 | Search | Reranking, and cross-lingual embeddings for Hausa, Yorùbá and Igbo. | [Retrieval](https://Olaverse-Labs.github.io/olaverse/retrieval/) |
 | Tokenize | BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](https://Olaverse-Labs.github.io/olaverse/tokenizers/) |
 | Speak | Text to speech in Yorùbá, Hausa, Igbo, Pidgin, Swahili and more: ten languages, 55 voices, no GPU needed (MIST-TTS). | [Text to speech](https://Olaverse-Labs.github.io/olaverse/speech/) |
@@ -80,7 +80,7 @@ client.extract(sms_text, template={"amount": "number", "date": "date"})
 | Command | Adds |
 |---|---|
 | `pip install olaverse` | Small CPU models, tokenizers, text tools, the hosted API client |
-| `pip install olaverse[deeplearning]` | All neural models: diactag, diacnet, LIDNeural, PurpleMIST, MIST-Extract, MIST-QG, MIST chat |
+| `pip install olaverse[deeplearning]` | All neural models: diactag, diacnet, LIDNeural, PurpleMIST, MIST-Extract, MIST-QG, MIST-QG-Instruct, MIST chat |
 | `pip install olaverse[onnx]` | The fast int8 CPU backend for diactag |
 | `pip install olaverse[lid]` | `LIDLite25`, `LIDLite608` |
 | `pip install olaverse[retrieval]` | `Reranker`, `Embedder` |

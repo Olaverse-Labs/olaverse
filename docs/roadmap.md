@@ -6,6 +6,11 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
+**0.4.4**
+
+- `MISTQuestionWriter`: exam items, lesson quizzes and story-coaching questions with MIST-QG-Instruct
+- `MISTTTS`: voice cloning in beta, and support for large models
+
 **0.4.3**
 
 - `MISTTTS`: text to speech in ten languages with MIST-TTS-Mini-1.0

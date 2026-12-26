@@ -89,7 +89,20 @@ Pass `seed=` to get the same audio every time, and `temperature=` (default 0.3) 
 
 - **Igbo:** write without tone marks, as in everyday spelling.
 - **Numbers, dates and symbols:** write them as words. [`TTSNormalizer`](text-tools.md) helps for Yorùbá, Igbo and Pidgin.
-- **Your own voice (experimental):** `voice="clip.wav"` with a `language=` uses 5 to 10 seconds of a recording. It follows a speaker loosely. Only use a clip with that person's permission.
+
+---
+
+## Voice cloning (beta)
+
+Give a recording instead of a voice name, with the language to speak:
+
+```python
+tts.speak("The market opens early.", voice="clip.wav", language="english").save("cloned.wav")
+```
+
+Use 5 to 10 seconds of one person in a quiet room. **Expect a rough match, not a copy:** it often misses the person's voice and accent. For speech that has to sound right every time, use a built-in voice.
+
+Only clone your own voice, or one whose owner has given permission.
 
 ---
 

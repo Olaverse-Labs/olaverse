@@ -4,7 +4,31 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## v0.4.3 — *Current*
+## v0.4.4 — *Current*
+
+**Released**: 2026-12-26
+
+### Questions to order
+
+`MISTQuestionWriter` runs [MIST-QG-Instruct](https://huggingface.co/olaverse/MIST-QG-Instruct-1.0) (4B) and [its 9B version](https://huggingface.co/olaverse/MIST-QG-Instruct-Large-1.0): exam items from teaching material, lesson quizzes, and coaching questions on a student's story.
+
+```python
+from olaverse import MISTQuestionWriter
+
+writer = MISTQuestionWriter("mist-qg-instruct-1.0")
+writer.exam(chapter, subject="Biology", n=5)
+```
+
+`Client` has the same jobs on the hosted API: `write_exam`, `write_quiz` and `coach_story`. See [Questions and titles](generation.md#questions-to-order).
+
+### Text to speech
+
+- `MISTTTS` can run large models (24 layers), which need guidance; it is set for you, or pass `guidance=`.
+- Voice cloning (`voice="clip.wav"`) is in beta. See [Text to speech](speech.md#voice-cloning-beta).
+
+---
+
+## v0.4.3
 
 **Released**: 2026-12-25
 

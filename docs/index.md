@@ -24,7 +24,7 @@
 | Identify the language | Tells you what language a text is in. Up to 608 languages. | [Language identification](language-id.md) |
 | Make decisions | Answers typed questions about a message, ticket or image, with calibrated probabilities. | [Decisions](decisions.md) |
 | Extract data | Turns a document, photo or SMS into JSON that matches your template. | [Document extraction](extraction.md) |
-| Generate questions or titles | Writes the questions a passage answers, in 324 languages; or a short title for a chat. | [Questions and titles](generation.md) |
+| Generate questions or titles | Writes the questions a passage answers, in 324 languages; exam items, quizzes and story coaching to order; or a short title for a chat. | [Questions and titles](generation.md) |
 | Search | Reranks results and embeds Hausa, Yorùbá and Igbo text for cross-lingual search. | [Retrieval](retrieval.md) |
 | Tokenize | Byte-level BPE tokenizers for Nigerian languages, Swahili and Kinyarwanda. | [Tokenizers](tokenizers.md) |
 | Speak | Text to speech in ten languages, 55 voices, no GPU needed (MIST-TTS). | [Text to speech](speech.md) |

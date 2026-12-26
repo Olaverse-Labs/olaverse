@@ -41,6 +41,9 @@ _ALIASES = {
     "sn": "sna", "ln": "lin", "om": "orm", "wo": "wol", "bm": "bam", "ff": "ful", "nd": "nde", "fr": "fra",
     "pt": "por", "es": "spa", "de": "deu", "it": "ita", "nl": "nld", "pl": "pol",
 }
+# How strongly each step follows the text and voice. Large models need 2, which takes a second run of the model per
+# step. The Mini (6 layers) has it built in.
+_LARGE_LAYERS, _LARGE_GUIDANCE = 24, 2.0
 _GAP_SECONDS = 0.15     # silence between two sentences
 _MAX_SECONDS = 30       # the model was trained on clips of up to 30 seconds
 
@@ -59,6 +62,10 @@ def _language_code(language: str, spoken: Dict[str, str]) -> str:
             return code
     raise ValueError(f"This model does not speak {language!r}. Languages: "
                      + ", ".join(f"{c} ({n})" for c, n in spoken.items()))
+
+
+def _default_guidance(layers: int) -> float:
+    return _LARGE_GUIDANCE if layers >= _LARGE_LAYERS else 1.0
 
 
 def _sentences(text: str, limit: int = 180) -> List[str]:
@@ -141,9 +148,12 @@ class MISTTTS:
             files as MIST-TTS-Mini-1.0. Name the model in your code to keep the
             same voices when a newer one comes out.
         device: ``"cuda"``, ``"cpu"``, or ``None`` for CUDA when there is one.
+        guidance: How strongly the speech follows the text and voice. Picked for you when
+            omitted: 1 for the Mini, 2 for large models (24 layers).
     """
 
-    def __init__(self, model: str = "mist-tts-mini-1.0", device: Optional[str] = None):
+    def __init__(self, model: str = "mist-tts-mini-1.0", device: Optional[str] = None,
+                 guidance: Optional[float] = None):
         known = registry.list_models()
         if os.path.isdir(model) or ("/" in model and registry.resolve_name(model) not in known):
             self.model = self.repo = model
@@ -155,6 +165,7 @@ class MISTTTS:
             self.model = spec.name
             self.repo = spec.repo
         self.device = device
+        self.guidance = guidance
         self._tts = None
         self._latents: Dict[str, Any] = {}
         self._catalog: Optional[Dict[str, Dict[str, str]]] = None
@@ -207,6 +218,8 @@ class MISTTTS:
         self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
         self._latents = load_file(self._file("voices.safetensors"))
         self._tts = TTSModel.load_model(config=self._file("config.yaml")).to(self.device).eval()
+        if self.guidance is None:
+            self.guidance = _default_guidance(len(self._tts.flow_lm.transformer.layers))
 
     def _clip_latents(self, path: str, seconds: float = 10.0) -> Any:
         """The first ``seconds`` of a recording, at an even loudness, as the model's voice input."""
@@ -239,13 +252,18 @@ class MISTTTS:
                                 F.linear(voice.to(fl.speaker_proj_weight), fl.speaker_proj_weight),
                                 fl.conditioner(ids)[0]])[None]
             frames = int(_MAX_SECONDS * mimi.frame_rate)
-            state = init_states(fl, 1, prefix.shape[1] + frames + 2)
+            # with the text and voice and, for guidance, a second run without them
+            runs = [(p, init_states(fl, 1, p.shape[1] + frames + 2))
+                    for p in ((prefix,) if self.guidance == 1 else (prefix, fl.bos_before_voice[0][None]))]
             x, out = fl.bos_emb.view(1, 1, -1), []
             for t in range(frames):
-                inp = fl.input_linear(x)
-                inp = torch.cat([prefix, inp], 1) if t == 0 else inp
-                z = fl.out_norm(fl.transformer(inp, state))[:, -1].float()
-                increment_steps(fl, state, increment=inp.shape[1])
+                zs = []
+                for start, state in runs:
+                    inp = fl.input_linear(x)
+                    inp = torch.cat([start, inp], 1) if t == 0 else inp
+                    zs.append(fl.out_norm(fl.transformer(inp, state))[:, -1].float())
+                    increment_steps(fl, state, increment=inp.shape[1])
+                z = zs[0] if len(zs) == 1 else zs[1] + self.guidance * (zs[0] - zs[1])
                 noise = temperature ** 0.5 * torch.randn(1, fl.ldim, device=z.device, dtype=z.dtype)
                 latent = lsd_decode(partial(fl.flow_net, z), noise, 1)
                 if float(fl.out_eos(z)) > -1.0:

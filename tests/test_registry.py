@@ -48,7 +48,8 @@ def test_filters():
     # Model IDs served by api.olaverselab.com per docs.olaverselab.com/reference/models
     assert set(hosted) == {
         "purplemist-mini-2.0", "mist-extract-1.0", "lid-neural-608", "lid-lite-608",
-        "diacnet-2.0", "diacnet-mini-2.0", "diactag-2.0", "mist-qg-1.1"}
+        "diacnet-2.0", "diacnet-mini-2.0", "diactag-2.0", "mist-qg-1.1",
+        "mist-qg-instruct-1.0"}
     with pytest.raises(ValueError, match="Unknown task"):
         registry.list_models(task="nope")
 

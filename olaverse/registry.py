@@ -30,6 +30,7 @@ TASKS = (
     "diacritics",
     "language-id",
     "question-generation",
+    "question-writing",
     "title-generation",
     "extraction",
     "decisions",
@@ -148,6 +149,11 @@ _add("mist-qg-1.1", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.1
      description="Fine-tune of mist-qg-1.0 with controllable question count and language")
 _add("mist-qg-1.1-gguf", "question-generation", "mist-qg", repo="olaverse/MIST-QG-1.1-GGUF",
      local=False, description="GGUF quantizations of mist-qg-1.1 for llama.cpp")
+_add("mist-qg-instruct-1.0", "question-writing", "mist-qg", repo="olaverse/MIST-QG-Instruct-1.0",
+     hosted="mist-qg-instruct-1.0", extra="deeplearning",
+     description="4B: exam items, lesson quizzes and story-coaching questions to order, 34 languages")
+_add("mist-qg-instruct-large-1.0", "question-writing", "mist-qg", repo="olaverse/MIST-QG-Instruct-Large-1.0",
+     extra="deeplearning", description="9B version of mist-qg-instruct-1.0, more exam items pass the check")
 _add("mist-tg-0.3b", "title-generation", "mist-tg", extra="deeplearning",
      description="300M ByT5 title generator")
 

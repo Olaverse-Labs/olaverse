@@ -122,6 +122,11 @@ def test_choosing_a_model():
         MISTTTS("olaverse/lid-lite-608")
 
 
+def test_the_large_models_get_guidance():
+    assert mod._default_guidance(6) == 1 and mod._default_guidance(24) == 2
+    assert MISTTTS(guidance=1.5).guidance == 1.5
+
+
 def test_every_model_name_is_public():
     import olaverse
     assert olaverse.MISTTTS is mod.MISTTTS

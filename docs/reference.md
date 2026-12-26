@@ -68,6 +68,8 @@ Guide: [Questions and titles](generation.md)
 
 ::: olaverse.llm.MISTQuestionGenerator
 
+::: olaverse.llm.MISTQuestionWriter
+
 ::: olaverse.llm.MISTTitleGenerator
 
 ---

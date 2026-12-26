@@ -41,6 +41,9 @@ Every method takes one input or a list. A list is split into the API's batch siz
 | `detect_language(text)` | `/v1/language-id` | `lid-neural-608` (default), `lid-lite-608` | 256 |
 | `generate_questions(passage)` | `/v1/questions/generate` | `mist-qg-1.1` | 64 (200k chars) |
 | `extract(text, template=...)` / `extract_many(docs, template=...)` | `/v1/extract` | `mist-extract-1.0` | 16 |
+| `write_exam(source, subject)` | `/v1/questions/exam` | `mist-qg-instruct-1.0` | 1 |
+| `write_quiz(lesson, items=...)` | `/v1/questions/quiz` | `mist-qg-instruct-1.0` | 1 |
+| `coach_story(draft)` | `/v1/questions/coach` | `mist-qg-instruct-1.0` | 1 |
 | `decide(state, questions=...)` / `decide_many(states, questions=...)` | `/v1/decide` | `purplemist-mini-2.0` | 32 |
 
 Model names work in any case and with or without the `olaverse/` prefix. Naming a model the API does not serve (for example `diactag-1.0`, which runs locally) fails before any request is sent.

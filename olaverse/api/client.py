@@ -245,6 +245,51 @@ class Client:
         return self._batched(range(len(passages)), _BATCH_QUESTIONS, send,
                              max_chars=_BATCH_QUESTIONS_CHARS, size_of=lambda i: len(passages[i]))
 
+    # ── questions to order ───────────────────────────────────────────────────
+
+    def write_exam(self, source: str, subject: str = "General", **options: Any) -> Dict[str, Any]:
+        """Exam practice items from teaching material, with the answers checked against it.
+
+        Args:
+            source: The material, up to 200,000 characters. Long ones are split into sections.
+            subject: e.g. ``"Biology"``.
+            **options: ``type`` (``mcq``, ``true_false``, ``fill_gap``, ``short_answer``, ``questions``), ``n`` (up to
+                50), ``language``, ``options``, ``difficulty``, ``style``, ``revision_passage``, ``check``, ``working``.
+
+        Returns:
+            The response: ``items``, ``warnings``, ``usage`` and, unless ``check=False``, the ``check`` report.
+        """
+        return self._request("POST", "/v1/questions/exam", {"source": source, "subject": subject, **options})
+
+    def write_quiz(self, lesson: Mapping[str, Any], *, items: Optional[Mapping[str, int]] = None,
+                   **options: Any) -> Dict[str, Any]:
+        """A starter or exit quiz for a lesson, with the answers checked against it.
+
+        Args:
+            lesson: ``title``, ``subject``, ``key_stage``, ``outcome``, ``prior_knowledge``, ``key_learning_points``,
+                ``misconceptions`` and ``keywords``; see ``MISTQuestionWriter.quiz``.
+            items: How many of each type, e.g. ``{"mcq": 4, "match": 1}``.
+            **options: ``quiz`` (``exit`` or ``starter``), ``language``, ``check``, ``explanations``.
+
+        Returns:
+            The response: ``items``, ``warnings``, ``usage`` and ``check``.
+        """
+        return self._request("POST", "/v1/questions/quiz", {"lesson": dict(lesson), **_drop_none(items=items), **options})
+
+    def coach_story(self, draft: str, **options: Any) -> Dict[str, Any]:
+        """Coaching questions on a student's story draft.
+
+        Args:
+            draft: The story so far, up to 12,000 characters.
+            **options: ``language``, ``age``, ``n``, ``diagnosis``, and ``bank`` (``True``, or a list of your own
+                questions to choose from).
+
+        Returns:
+            The response: ``questions``, ``warnings``, ``usage`` and, unless ``diagnosis=False``, what the draft
+            does well and what is weak.
+        """
+        return self._request("POST", "/v1/questions/coach", {"draft": draft, **options})
+
     # ── extraction ───────────────────────────────────────────────────────────
 
     def extract(self, text: Optional[str] = None, *, template: Union[Mapping[str, Any], str],

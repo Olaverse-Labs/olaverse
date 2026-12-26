@@ -1,6 +1,6 @@
 # Questions and titles
 
-Two small generators, each for one job: writing the questions a passage answers (useful for building search and retrieval training data), and writing a short title for a chat.
+Three generators, each for its own job: the questions a passage answers (useful for building search and retrieval training data); exam items, quizzes and coaching questions to order; and a short title for a chat.
 
 ---
 
@@ -62,6 +62,80 @@ from olaverse import Client
 
 Client().generate_questions(passage, n=2, question_language="English")
 ```
+
+---
+
+## Questions to order
+
+`MISTQuestionWriter` runs MIST-QG-Instruct, which writes questions for teaching: exam items from a text, lesson quizzes, and coaching questions on a student's story.
+
+```python
+from olaverse import MISTQuestionWriter
+
+writer = MISTQuestionWriter("mist-qg-instruct-1.0")
+
+for item in writer.exam(chapter, subject="Biology", n=5):
+    print(item["question"], item["options"], item["answer"])
+```
+
+| Model | Size | Runs on |
+|---|---|---|
+| `mist-qg-instruct-1.0` | 4B | Your GPU or the hosted API |
+| `mist-qg-instruct-large-1.0` | 9B | Your GPU |
+
+Install with `pip install olaverse[deeplearning]`. A model writes the answers too, so have a teacher check them before students see them.
+
+### Exam items
+
+```python
+writer.exam(chapter, "Physics", type="short_answer", n=8, difficulty="hard")
+writer.exam(chapter, "History", n=10, options=5, style="negative", language="French")
+```
+
+- **Types:** `mcq`, `true_false`, `fill_gap`, `short_answer` and `questions` (open).
+- **Styles, for multiple choice:** `mix`, `completion`, `direct`, `negative` and `application`.
+- **Long sources** are split into sections, and the items are spread over them.
+- Repeats and malformed items are left out, so you may get fewer than you asked for, with a warning.
+
+### Lesson quizzes
+
+```python
+writer.quiz(
+    {"title": "How rivers shape the land", "subject": "Geography",
+     "key_learning_points": ["Rivers erode their banks and bed", "Slow water drops what it carries"],
+     "misconceptions": ["Rivers never change course"]},
+    items={"mcq": 4, "match": 1, "short_answer": 1},
+)
+```
+
+Types: `mcq`, `mcq_multi` (several right answers), `fill_gap`, `short_answer`, `match` and `order`, up to 12 in all. Pass `quiz="starter"` with `prior_knowledge` to check what pupils need before the lesson.
+
+### Story coaching
+
+```python
+result = writer.coach(draft, age="11-12", language="Swedish")
+result["goal"]          # {'evidence': '...', 'status': 'weak'}
+result["questions"]     # [{'focus': 'goal', 'question': '...'}, ...]
+```
+
+The questions ask about what the student wrote. The model is trained not to suggest plot, but about one question in five still does.
+
+### Languages
+
+34 languages, by code or English name (`olaverse.llm.QW_LANGUAGES`). Results are best in English and the larger European and Asian languages. Polish, Hindi, Bengali, Urdu, Thai, Tamil, Telugu, Swahili, Amharic, Hausa, Yorùbá, Igbo, Zulu and Somali are not yet recommended, and using them prints a warning.
+
+### Hosted
+
+```python
+from olaverse import Client
+
+client = Client()
+client.write_exam(chapter, "Biology", n=10)["items"]
+client.write_quiz(lesson, items={"mcq": 4})["items"]
+client.coach_story(draft)["questions"]
+```
+
+The hosted API also checks answers against the source and replaces items that fail, which the local class doesn't do. To run the model on a server of your own, `exam_messages`, `quiz_messages` and `coach_messages` return the exact prompts (turn thinking off).
 
 ---
 

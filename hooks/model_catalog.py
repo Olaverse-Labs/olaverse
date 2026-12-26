@@ -23,6 +23,7 @@ _SECTIONS = [
     ("decisions", "Decisions", "decisions.md"),
     ("extraction", "Document extraction", "extraction.md"),
     ("question-generation", "Question generation", "generation.md"),
+    ("question-writing", "Questions to order", "generation.md"),
     ("title-generation", "Title generation", "generation.md"),
     ("embeddings", "Embeddings", "retrieval.md"),
     ("reranking", "Reranking", "retrieval.md"),

@@ -207,3 +207,8 @@ def test_real_model():
     a, b = (t.speak("Ẹ káàárọ̀, ṣé dáadáa ni?", voice="yetunde", seed=1) for _ in range(2))
     assert 0.8 < a.duration < 6 and np.abs(a.audio).max() > 0.05
     assert np.array_equal(a.audio, b.audio)
+
+
+def test_curly_apostrophes_become_plain():
+    from olaverse.speech.tts import _sentences
+    assert _sentences("It\u2019s l\u2019ami.") == ["It's l'ami."]

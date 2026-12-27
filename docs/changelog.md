@@ -4,7 +4,17 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## v0.4.7 — *Current*
+## v0.4.8 — *Current*
+
+**Released**: 2026-12-27
+
+### Text to speech
+
+- `MISTTTS` reads words with a curly apostrophe (it’s, l’ami) correctly. The models garbled them before; plain apostrophes were always fine.
+
+---
+
+## v0.4.7
 
 **Released**: 2026-12-27
 

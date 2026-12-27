@@ -491,7 +491,8 @@ class LIDLite608:
                 "Install with: pip install olaverse[lid]"
             )
 
-        model_path = get_model_path("model.ftz", repo_id=self.REPO_ID)
+        # the same bytes as model.ftz; Hugging Face counts downloads of fastText models by their .bin file
+        model_path = get_model_path("model.bin", repo_id=self.REPO_ID)
         self._bias = _load_priors_608(self.REPO_ID) if self.mode == "traffic" else {}
         self._model = fasttext.load_model(model_path)
 

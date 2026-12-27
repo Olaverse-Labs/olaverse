@@ -6,6 +6,10 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
+**0.4.7**
+
+- `LIDLite608`: loads `model.bin`, so downloads are counted
+
 **0.4.6**
 
 - `MISTTTS`: large models can set their own guidance

@@ -103,7 +103,7 @@ def _lite(candidates, mode, priors_file, model=None):
 
     def fake_path(filename, repo_id=None):
         assert repo_id == "olaverse/lid-lite-608"
-        return {"model.ftz": "/fake/model.ftz", "priors.json": priors_file}[filename]
+        return {"model.bin": "/fake/model.bin", "priors.json": priors_file}[filename]
 
     with patch.dict("sys.modules", {"fasttext": fake_fasttext}), \
          patch.object(ld, "get_model_path", side_effect=fake_path):
@@ -295,7 +295,7 @@ def test_lite_coverage_mode_does_not_fetch_the_priors():
     with patch.dict("sys.modules", {"fasttext": fake_fasttext}), \
          patch.object(ld, "get_model_path", side_effect=fake_path):
         LIDLite608().load()
-    assert seen == ["model.ftz"]
+    assert seen == ["model.bin"]
 
 
 # =========================================================================== #

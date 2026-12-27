@@ -78,6 +78,7 @@ def _sentences(text: str, limit: int = 180) -> List[str]:
     """Sentences, with short ones joined and long ones cut at a space."""
     out: List[str] = []
     text = re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip()
+    text = re.sub("[\u2019\u2018\u02bc]", "'", text)  # the models misread a word with a curly apostrophe
     for s in re.split(r"(?<=[.!?;:])\s+", text):
         while len(s) > limit:
             cut = s.rfind(" ", 0, limit)

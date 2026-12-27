@@ -180,6 +180,20 @@ def test_the_large_models_get_guidance():
     assert MISTTTS(guidance=1.5).guidance == 1.5
 
 
+def test_a_model_can_ask_for_its_own_guidance(tts, tmp_path, monkeypatch):
+    assert tts._model_guidance(24) == 2 and tts._model_guidance(6) == 1      # no generation.json
+    (tmp_path / "generation.json").write_text('{"guidance": 1.0}')
+    assert tts._model_guidance(24) == 1
+    (tmp_path / "generation.json").write_text("{}")
+    assert tts._model_guidance(24) == 2
+    from olaverse import hub
+
+    def fail(self, name):
+        raise hub.ModelDownloadError("no")
+    monkeypatch.setattr(MISTTTS, "_file", fail)
+    assert tts._model_guidance(24) == 2
+
+
 def test_every_model_name_is_public():
     import olaverse
     assert olaverse.MISTTTS is mod.MISTTTS

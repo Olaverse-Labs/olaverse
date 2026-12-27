@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from olaverse._lazy import attach as _attach
 
-__version__ = "0.4.5"
+__version__ = "0.4.6"
 
 _EXPORTS = {
     # NLP — diacritization

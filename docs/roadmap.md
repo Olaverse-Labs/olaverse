@@ -6,6 +6,10 @@ What has shipped, and what is planned. Planned items may change. Follow progress
 
 ## Shipped
 
+**0.4.6**
+
+- `MISTTTS`: large models can set their own guidance
+
 **0.4.5**
 
 - `MISTTTS`: a short silence before the first word, so it is never cut off

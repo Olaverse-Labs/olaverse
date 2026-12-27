@@ -4,7 +4,17 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## v0.4.5 — *Current*
+## v0.4.6 — *Current*
+
+**Released**: 2026-12-27
+
+### Text to speech
+
+- A large model can now set its own guidance in an optional `generation.json`, and `MISTTTS` uses it. Models without the file work as before, and `guidance=` still overrides it.
+
+---
+
+## v0.4.5
 
 **Released**: 2026-12-26
 

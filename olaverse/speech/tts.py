@@ -43,7 +43,7 @@ _ALIASES = {
     "pt": "por", "es": "spa", "de": "deu", "it": "ita", "nl": "nld", "pl": "pol",
 }
 # How strongly each step follows the text and voice. Large models need 2, which takes a second run of the model per
-# step. The Mini (6 layers) has it built in.
+# step. The Mini (6 layers) has it built in, and so do large models that say so in their own generation.json.
 _LARGE_LAYERS, _LARGE_GUIDANCE = 24, 2.0
 _GAP_SECONDS = 0.15     # silence between two sentences
 _LEAD_SECONDS = 0.15    # silence before the first word, which some players and headphones would cut off
@@ -179,7 +179,8 @@ class MISTTTS:
             same voices when a newer one comes out.
         device: ``"cuda"``, ``"cpu"``, or ``None`` for CUDA when there is one.
         guidance: How strongly the speech follows the text and voice. Picked for you when
-            omitted: 1 for the Mini, 2 for large models (24 layers).
+            omitted: the model's own setting if it has one, else 1 for the Mini and 2 for large
+            models (24 layers).
     """
 
     def __init__(self, model: str = "mist-tts-mini-1.0", device: Optional[str] = None,
@@ -292,7 +293,19 @@ class MISTTTS:
         self._latents = load_file(self._file("voices.safetensors"))
         self._tts = TTSModel.load_model(config=self._file("config.yaml")).to(self.device).eval()
         if self.guidance is None:
-            self.guidance = _default_guidance(len(self._tts.flow_lm.transformer.layers))
+            self.guidance = self._model_guidance(len(self._tts.flow_lm.transformer.layers))
+
+    def _model_guidance(self, layers: int) -> float:
+        """The guidance a large model asks for in its optional ``generation.json``, else the default for its size."""
+        default = _default_guidance(layers)
+        if default == 1:
+            return default
+        from olaverse.hub import ModelDownloadError, ModelNotFoundError
+        try:
+            with open(self._file("generation.json"), encoding="utf-8") as f:
+                return float(json.load(f).get("guidance", default))
+        except (FileNotFoundError, ModelNotFoundError, ModelDownloadError):
+            return default
 
     def _clip_latents(self, path: str, seconds: float = 10.0) -> Any:
         """The first ``seconds`` of a recording, at an even loudness, as the model's voice input."""

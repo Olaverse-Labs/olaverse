@@ -4,7 +4,17 @@ All notable changes to the Olaverse SDK are documented here.
 
 ---
 
-## v0.4.6 — *Current*
+## v0.4.7 — *Current*
+
+**Released**: 2026-12-27
+
+### Language identification
+
+- `LIDLite608` loads `model.bin` instead of `model.ftz`. It is the same file under the name Hugging Face counts downloads by, so results don't change. It downloads once more (37 MB) after the update.
+
+---
+
+## v0.4.6
 
 **Released**: 2026-12-27
 

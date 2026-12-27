@@ -1258,19 +1258,47 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v045-current" class="md-nav__link">
+  <a href="#v046-current" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v0.4.5 — Current
+        v0.4.6 — Current
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v0.4.5 — Current">
+    <nav class="md-nav" aria-label="v0.4.6 — Current">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#text-to-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text to speech
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v045" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.4.5
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v0.4.5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#text-to-speech_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -1309,7 +1337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#text-to-speech_1" class="md-nav__link">
+  <a href="#text-to-speech_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -1337,7 +1365,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#text-to-speech_2" class="md-nav__link">
+  <a href="#text-to-speech_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -2179,19 +2207,47 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#v045-current" class="md-nav__link">
+  <a href="#v046-current" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v0.4.5 — Current
+        v0.4.6 — Current
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="v0.4.5 — Current">
+    <nav class="md-nav" aria-label="v0.4.6 — Current">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#text-to-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text to speech
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v045" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.4.5
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v0.4.5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#text-to-speech_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -2230,7 +2286,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#text-to-speech_1" class="md-nav__link">
+  <a href="#text-to-speech_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -2258,7 +2314,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#text-to-speech_2" class="md-nav__link">
+  <a href="#text-to-speech_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Text to speech
@@ -3052,9 +3108,16 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to the Olaverse SDK are documented here.</p>
 <hr />
-<h2 id="v045-current">v0.4.5 — <em>Current</em><a class="headerlink" href="#v045-current" title="Permanent link">&para;</a></h2>
-<p><strong>Released</strong>: 2026-12-26</p>
+<h2 id="v046-current">v0.4.6 — <em>Current</em><a class="headerlink" href="#v046-current" title="Permanent link">&para;</a></h2>
+<p><strong>Released</strong>: 2026-12-27</p>
 <h3 id="text-to-speech">Text to speech<a class="headerlink" href="#text-to-speech" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A large model can now set its own guidance in an optional <code>generation.json</code>, and <code>MISTTTS</code> uses it. Models without the file work as before, and <code>guidance=</code> still overrides it.</li>
+</ul>
+<hr />
+<h2 id="v045">v0.4.5<a class="headerlink" href="#v045" title="Permanent link">&para;</a></h2>
+<p><strong>Released</strong>: 2026-12-26</p>
+<h3 id="text-to-speech_1">Text to speech<a class="headerlink" href="#text-to-speech_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Speech starts with 0.15 seconds of silence, so players and headphones no longer cut off the first word.</li>
 <li>Each result is 0.15 seconds longer than before. With <code>stream</code>, only the first piece is.</li>
@@ -3074,7 +3137,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">writer</span><span class="o">.</span><span class="n">exam</span><span class="p">(</span><span class="n">chapter</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"Biology"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 </span></code></pre></div>
 <p><code>Client</code> has the same jobs on the hosted API: <code>write_exam</code>, <code>write_quiz</code> and <code>coach_story</code>. See <a href="../generation/#questions-to-order">Questions and titles</a>.</p>
-<h3 id="text-to-speech_1">Text to speech<a class="headerlink" href="#text-to-speech_1" title="Permanent link">&para;</a></h3>
+<h3 id="text-to-speech_2">Text to speech<a class="headerlink" href="#text-to-speech_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>MISTTTS</code> can run large models (24 layers), which need guidance; it is set for you, or pass <code>guidance=</code>.</li>
 <li>Voice cloning (<code>voice="clip.wav"</code>) is in beta. See <a href="../speech/#voice-cloning-beta">Text to speech</a>.</li>
@@ -3082,7 +3145,7 @@
 <hr />
 <h2 id="v043">v0.4.3<a class="headerlink" href="#v043" title="Permanent link">&para;</a></h2>
 <p><strong>Released</strong>: 2026-12-25</p>
-<h3 id="text-to-speech_2">Text to speech<a class="headerlink" href="#text-to-speech_2" title="Permanent link">&para;</a></h3>
+<h3 id="text-to-speech_3">Text to speech<a class="headerlink" href="#text-to-speech_3" title="Permanent link">&para;</a></h3>
 <p><code>MISTTTS</code> runs <a href="https://huggingface.co/olaverse/MIST-TTS-Mini-1.0">MIST-TTS-Mini-1.0</a>: ten languages, 55 voices, no GPU needed.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">olaverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">MISTTTS</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
